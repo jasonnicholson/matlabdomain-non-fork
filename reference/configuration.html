@@ -1,0 +1,1072 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Warnings" href="warnings.html"><link rel="prev" title="Where matlabdomain differs from MATLAB" href="../user-guide/differences-from-matlab.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Configuration values - sphinxcontrib-matlabdomain documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">sphinxcontrib-matlabdomain  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">sphinxcontrib-matlabdomain  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/quickstart.html">Setting up documentation: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">quickstart</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/building.html">Loading the extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/search-path.html">The search path</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/directives-and-roles.html">Directives and roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/auto-directives.html">Auto directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/help-text.html">Help text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/sidecars.html">Sidecar docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/stable-addresses.html">Stable addresses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/apidoc.html">Writing the API pages: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">apidoc</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/api-check.html">Checking the help text: <code class="docutils literal notranslate"><span class="pre">matlab-api-check</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/skills.html">Agent skills: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">skills</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/differences-from-matlab.html">Where matlabdomain differs from MATLAB</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Configuration values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="warnings.html">Warnings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="known-issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developer-guide/architecture.html">Architecture</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Changes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGES.html">Release notes</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/reference/configuration.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="configuration-values">
+<h1>Configuration values<a class="headerlink" href="#configuration-values" title="Link to this heading">¶</a></h1>
+<p>The values the extension adds to <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>. Every name in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> that
+starts with <code class="docutils literal notranslate"><span class="pre">matlab_</span></code>, and every <code class="docutils literal notranslate"><span class="pre">matlab_*</span></code> name given with <code class="docutils literal notranslate"><span class="pre">-D</span></code>, must
+be one of them. Any other one stops the build with a <code class="docutils literal notranslate"><span class="pre">ConfigError</span></code> that
+names it and, when one is close, the closest name. Give helper variables
+another name, such as <code class="docutils literal notranslate"><span class="pre">_matlab_root</span></code>.</p>
+<p>Each value is checked when the build starts. A wrong value stops the build
+with a <code class="docutils literal notranslate"><span class="pre">ConfigError</span></code> that names the value and what it must be. A value
+that only another kind of build uses gives a <code class="docutils literal notranslate"><span class="pre">mat.config</span></code> warning instead,
+and the build goes on without it. A value of a type that Sphinx itself warns
+about gets Sphinx’s warning instead. A <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> value accepts
+nothing else: <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;yes&quot;</span></code> are errors, while <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">name=0</span></code> and
+<code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">name=1</span></code> give <code class="docutils literal notranslate"><span class="pre">False</span></code> and <code class="docutils literal notranslate"><span class="pre">True</span></code>. <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">name=yes</span></code> is refused by
+Sphinx itself, which prints the error in its crash report; it is not a crash
+of the extension. <a class="reference internal" href="../user-guide/building.html"><span class="doc">Loading the extension</span></a> shows how Sphinx prints these
+errors.</p>
+<section id="the-project">
+<h2>The project<a class="headerlink" href="#the-project" title="Link to this heading">¶</a></h2>
+<p>These values say which files are the project and how they are read.</p>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_src_code_project_root">
+<span class="sig-name descname"><span class="pre">matlab_src_code_project_root</span></span><a class="headerlink" href="#confval-matlab_src_code_project_root" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+</dl>
+<p>The folder of the MATLAB code. Every path is relative to it. A relative
+path is relative to the Sphinx source folder. A folder that does not
+exist is an error. <code class="docutils literal notranslate"><span class="pre">None</span></code> indexes no file.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_src_search_path">
+<span class="sig-name descname"><span class="pre">matlab_src_search_path</span></span><a class="headerlink" href="#confval-matlab_src_search_path" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+</dl>
+<p>The project’s folders on MATLAB’s search path, in MATLAB’s order, such as
+<code class="docutils literal notranslate"><span class="pre">[&quot;/&quot;,</span> <span class="pre">&quot;/tools/&quot;]</span></code>. Each is a path from
+<a class="reference internal" href="#confval-matlab_src_code_project_root"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_code_project_root</span></code></a> with a leading <code class="docutils literal notranslate"><span class="pre">/</span></code>. Required when
+the project root is set, and an error without it; the error for a missing
+list has the MATLAB code that prints it. <code class="docutils literal notranslate"><span class="pre">[]</span></code> is allowed. See
+<a class="reference internal" href="../user-guide/search-path.html"><span class="doc">The search path</span></a>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_src_off_path_folders">
+<span class="sig-name descname"><span class="pre">matlab_src_off_path_folders</span></span><a class="headerlink" href="#confval-matlab_src_off_path_folders" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">[]</span></code></dd>
+</dl>
+<p>The folders to document that are not on the search path, such as
+<code class="docutils literal notranslate"><span class="pre">[&quot;/examples/&quot;,</span> <span class="pre">&quot;/tests/&quot;]</span></code>, written like those of
+<a class="reference internal" href="#confval-matlab_src_search_path"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_search_path</span></code></a>. A folder is in one of the two lists
+only. Setting it needs <a class="reference internal" href="#confval-matlab_src_code_project_root"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_code_project_root</span></code></a>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_src_search_path_changes">
+<span class="sig-name descname"><span class="pre">matlab_src_search_path_changes</span></span><a class="headerlink" href="#confval-matlab_src_search_path_changes" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">dict</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">{}</span></code></dd>
+</dl>
+<p>What the search path is for the code of one folder or file, where it differs
+from <a class="reference internal" href="#confval-matlab_src_search_path"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_search_path</span></code></a>. A key is a folder of one of the two
+lists, or a file that such a folder brings. A value is a <code class="docutils literal notranslate"><span class="pre">dict</span></code> with one or
+more of these keys:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;current_folder&quot;</span></code></dt><dd><p>The folder that is MATLAB’s current folder when the code runs. Without it
+the code of a file off the search path has the folder of that file, and the
+code of a file on it has none.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code></dt><dd><p>A list of folders that come before the search path. One that is on the
+path moves there.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&quot;bottom&quot;</span></code></dt><dd><p>A list of folders that come after it.</p>
+</dd>
+</dl>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">matlab_src_search_path_changes</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"/v1/Plain.m"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"current_folder"</span><span class="p">:</span> <span class="s2">"/v1/"</span><span class="p">},</span>
+    <span class="s2">"/examples/"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"top"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"/examples/helpers/"</span><span class="p">],</span> <span class="s2">"bottom"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"/old/"</span><span class="p">]},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Each folder must be in one of the two lists. The entry of a file replaces
+that of its folder completely. Setting it needs
+<a class="reference internal" href="#confval-matlab_src_code_project_root"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_code_project_root</span></code></a>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_src_exclude_patterns">
+<span class="sig-name descname"><span class="pre">matlab_src_exclude_patterns</span></span><a class="headerlink" href="#confval-matlab_src_exclude_patterns" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">[&quot;README.*&quot;,</span> <span class="pre">&quot;CHANGES.*&quot;,</span> <span class="pre">&quot;CHANGELOG.*&quot;,</span> <span class="pre">&quot;LICENSE.*&quot;,</span> <span class="pre">&quot;CONTRIBUTING.*&quot;,</span> <span class="pre">&quot;CODE_OF_CONDUCT.*&quot;,</span> <span class="pre">&quot;SECURITY.*&quot;,</span> <span class="pre">&quot;**/node_modules&quot;]</span></code></dd>
+</dl>
+<p>Glob patterns, relative to <a class="reference internal" href="#confval-matlab_src_code_project_root"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_code_project_root</span></code></a>, of
+files and folders to leave out, also below a listed folder. An excluded
+folder is not walked. A pattern may start with <code class="docutils literal notranslate"><span class="pre">/</span></code>, which changes nothing.
+Patterns use <code class="docutils literal notranslate"><span class="pre">/</span></code> on every system and match by the rules of Sphinx’s
+<code class="docutils literal notranslate"><span class="pre">exclude_patterns</span></code>: <code class="docutils literal notranslate"><span class="pre">*</span></code> matches within one name, <code class="docutils literal notranslate"><span class="pre">**</span></code> across folders,
+and a pattern that starts with <code class="docutils literal notranslate"><span class="pre">**/</span></code> also matches without it. They match
+with case on every system. A pattern that leaves the project root is an
+error.</p>
+<p>The default leaves out the project’s own files at the root, and
+<code class="docutils literal notranslate"><span class="pre">node_modules</span></code> in any folder; a list of your own replaces it. Setting it to
+another list than the default or <code class="docutils literal notranslate"><span class="pre">[]</span></code> needs
+<a class="reference internal" href="#confval-matlab_src_code_project_root"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_code_project_root</span></code></a>.</p>
+<p>Whatever the patterns, the build leaves out folders whose name starts
+with <code class="docutils literal notranslate"><span class="pre">.</span></code>, the <code class="docutils literal notranslate"><span class="pre">_build</span></code> folder of the Sphinx source folder, and
+folders that Sphinx wrote output to.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_src_sidecar_suffixes">
+<span class="sig-name descname"><span class="pre">matlab_src_sidecar_suffixes</span></span><a class="headerlink" href="#confval-matlab_src_sidecar_suffixes" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">[]</span></code></dd>
+</dl>
+<p>The suffixes of sidecar docs, documentation files kept next to the code:
+<code class="docutils literal notranslate"><span class="pre">&quot;.md&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;.rst&quot;</span></code> or both. <code class="docutils literal notranslate"><span class="pre">[]</span></code>: the project has none. They come
+from the listed folders, as code does. Setting it needs
+<a class="reference internal" href="#confval-matlab_src_code_project_root"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_code_project_root</span></code></a>, and the project root must not
+be the Sphinx source folder. <code class="docutils literal notranslate"><span class="pre">&quot;.md&quot;</span></code> needs <code class="docutils literal notranslate"><span class="pre">myst_parser</span></code> in
+<code class="docutils literal notranslate"><span class="pre">extensions</span></code>. See <a class="reference internal" href="../user-guide/sidecars.html"><span class="doc">Sidecar docs</span></a>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_src_fallback_encoding">
+<span class="sig-name descname"><span class="pre">matlab_src_fallback_encoding</span></span><a class="headerlink" href="#confval-matlab_src_fallback_encoding" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+</dl>
+<p>The text encoding of the MATLAB files that are not valid UTF-8, a codec
+name Python knows. A file with a byte-order mark is read as the mark
+says, and a file that is valid UTF-8 as UTF-8, whatever this setting is.</p>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> reads the others as ISO-8859-1, which MATLAB mostly uses, or on
+Windows in the system’s ANSI code page, as MATLAB does there. Each such
+file gets a <code class="docutils literal notranslate"><span class="pre">mat.encoding</span></code> warning.</p>
+<p>With an encoding set, a file it can decode gets no warning. Bytes that it
+cannot decode are shown as U+FFFD, with a <code class="docutils literal notranslate"><span class="pre">mat.encoding</span></code> warning.</p>
+<p>When curly quotes or dashes are missing on the pages, the file was most
+likely saved as windows-1252, which has them where ISO-8859-1 has control
+characters. Set <code class="docutils literal notranslate"><span class="pre">matlab_src_fallback_encoding</span> <span class="pre">=</span> <span class="pre">&quot;windows-1252&quot;</span></code>, or save
+the file as UTF-8. Without either, such a file can look right in a build
+on Windows and not on Linux.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_version">
+<span class="sig-name descname"><span class="pre">matlab_version</span></span><a class="headerlink" href="#confval-matlab_version" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">&quot;R2026b&quot;</span></code></dd>
+</dl>
+<p>The MATLAB release the code is for, written <code class="docutils literal notranslate"><span class="pre">R</span></code> and a year and <code class="docutils literal notranslate"><span class="pre">a</span></code>
+or <code class="docutils literal notranslate"><span class="pre">b</span></code>. The supported releases are R2024a to R2026b, and any other one is
+an error. For code of a later release, use the newest supported one. The
+setting decides the naming rules that changed between releases: the
+longest name MATLAB accepts (63 characters before R2025a, 2048 from
+R2025a) and whether a file in a subfolder of a class folder is callable
+(only before R2026a).</p>
+</dd></dl>
+
+</section>
+<section id="the-pages">
+<h2>The pages<a class="headerlink" href="#the-pages" title="Link to this heading">¶</a></h2>
+<p>These values are checked by every build. They shape what the auto
+directives write (<a class="reference internal" href="../user-guide/auto-directives.html"><span class="doc">Auto directives</span></a>), and
+<a class="reference internal" href="#confval-matlab_add_namespace_names"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_add_namespace_names</span></code></a> and
+<a class="reference internal" href="#confval-matlab_warn_shadowed"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_warn_shadowed</span></code></a> the directives and roles written by hand
+too.</p>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_show_property_default_value">
+<span class="sig-name descname"><span class="pre">matlab_show_property_default_value</span></span><a class="headerlink" href="#confval-matlab_show_property_default_value" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">True</span></code></dd>
+</dl>
+<p>Show a property’s default value after its name, and an enumeration
+member’s arguments. A default over several lines is shortened to its
+first and last lines: <code class="docutils literal notranslate"><span class="pre">{1,</span> <span class="pre">...</span> <span class="pre">3}</span></code>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_show_property_specs">
+<span class="sig-name descname"><span class="pre">matlab_show_property_specs</span></span><a class="headerlink" href="#confval-matlab_show_property_specs" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">True</span></code></dd>
+</dl>
+<p>Show a property’s size, class and validators after its name.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_auto_link">
+<span class="sig-name descname"><span class="pre">matlab_auto_link</span></span><a class="headerlink" href="#confval-matlab_auto_link" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;basic&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+</dl>
+<p>Turn names in help text into links: <code class="docutils literal notranslate"><span class="pre">&quot;basic&quot;</span></code> in lines that start with
+“See also” and in the member lists of a class’s help, <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>
+everywhere. <code class="docutils literal notranslate"><span class="pre">None</span></code>: no links. See <a class="reference internal" href="../user-guide/help-text.html"><span class="doc">Help text</span></a>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_class_signature">
+<span class="sig-name descname"><span class="pre">matlab_class_signature</span></span><a class="headerlink" href="#confval-matlab_class_signature" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">False</span></code></dd>
+</dl>
+<p>Show the constructor’s arguments in the signature of a class: the names
+of its inputs, or the arguments of the first line of its help text when
+that line is a signature. Off, a class shows no arguments unless the
+directive gives them.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_add_namespace_names">
+<span class="sig-name descname"><span class="pre">matlab_add_namespace_names</span></span><a class="headerlink" href="#confval-matlab_add_namespace_names" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">True</span></code></dd>
+</dl>
+<p>Show the namespace before a name in signatures (<code class="docutils literal notranslate"><span class="pre">shapes.Circle</span></code>), also
+in a signature written by hand.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_inherited_members">
+<span class="sig-name descname"><span class="pre">matlab_inherited_members</span></span><a class="headerlink" href="#confval-matlab_inherited_members" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">False</span></code></dd>
+</dl>
+<p>Let the <code class="docutils literal notranslate"><span class="pre">:inherited-members:</span></code> option document the members a class
+inherits from the classes of the project. Off, the option is left out
+with a <code class="docutils literal notranslate"><span class="pre">mat.directive</span></code> warning. On, a directive written by hand may also
+name such a member outside the content of its class, as in
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">mat:method::</span> <span class="pre">Sub.area</span></code>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_external_names">
+<span class="sig-name descname"><span class="pre">matlab_external_names</span></span><a class="headerlink" href="#confval-matlab_external_names" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even">the five regular expressions below</dd>
+</dl>
+<p>Regular expressions of names that the project does not document, such
+as MATLAB’s own classes. Each entry must be a <code class="docutils literal notranslate"><span class="pre">str</span></code> that compiles.
+Under <code class="docutils literal notranslate"><span class="pre">-n</span></code>, a role whose whole text matches one of them, such as
+<code class="docutils literal notranslate"><span class="pre">:mat:class:`handle`</span></code> or the <code class="docutils literal notranslate"><span class="pre">Bases:</span></code> line of a class derived from
+<code class="docutils literal notranslate"><span class="pre">handle</span></code>, gives no warning when nothing describes it. A name that an
+inventory of intersphinx has still links (see
+<a class="reference internal" href="../user-guide/directives-and-roles.html#links-into-other-projects"><span class="std std-ref">Links into other projects</span></a>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+    <span class="sa">r</span><span class="s2">"handle|dynamicprops"</span><span class="p">,</span>
+    <span class="sa">r</span><span class="s2">"(matlab|Simulink|event|meta)\..+"</span><span class="p">,</span>
+    <span class="sa">r</span><span class="s2">"double|single|u?int(8|16|32|64)|logical|char|string|cell|struct"</span><span class="p">,</span>
+    <span class="sa">r</span><span class="s2">"function_handle|table|timetable|datetime|duration|calendarDuration"</span><span class="p">,</span>
+    <span class="sa">r</span><span class="s2">"categorical|containers\.Map|dictionary|MException|missing|timeseries"</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_warn_shadowed">
+<span class="sig-name descname"><span class="pre">matlab_warn_shadowed</span></span><a class="headerlink" href="#confval-matlab_warn_shadowed" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">False</span></code></dd>
+</dl>
+<p>Give a <code class="docutils literal notranslate"><span class="pre">mat.shadowed</span></code> warning for each use of a name that several files
+share where it is searched: in a role, a directive, help text or after <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>
+in a <code class="docutils literal notranslate"><span class="pre">classdef</span></code> line. It names the file that MATLAB finds and those that it
+shadows. The code of a file with an entry in
+<a class="reference internal" href="#confval-matlab_src_search_path_changes"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_search_path_changes</span></code></a> gets none, and a name that nothing
+uses gets none. See <a class="reference internal" href="../user-guide/directives-and-roles.html#which-file-a-name-finds"><span class="std std-ref">Which file a name finds</span></a>.</p>
+</dd></dl>
+
+</section>
+<section id="the-html-output">
+<h2>The HTML output<a class="headerlink" href="#the-html-output" title="Link to this heading">¶</a></h2>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_stable_urls">
+<span class="sig-name descname"><span class="pre">matlab_stable_urls</span></span><a class="headerlink" href="#confval-matlab_stable_urls" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">True</span></code></dd>
+</dl>
+<p>Write a stable address for every documented object: see
+<a class="reference internal" href="../user-guide/stable-addresses.html"><span class="doc">Stable addresses</span></a>. Only the <code class="docutils literal notranslate"><span class="pre">html</span></code> and <code class="docutils literal notranslate"><span class="pre">dirhtml</span></code>
+builders write them. The addresses follow <code class="docutils literal notranslate"><span class="pre">html_file_suffix</span></code> and
+<code class="docutils literal notranslate"><span class="pre">html_link_suffix</span></code>. <code class="docutils literal notranslate"><span class="pre">False</span></code>, and a <code class="docutils literal notranslate"><span class="pre">singlehtml</span></code> build, remove
+the files that an earlier build wrote for them. Only HTML builds use the
+value: another build gives a <code class="docutils literal notranslate"><span class="pre">mat.config</span></code> warning for a wrong value. A
+value of a type that Sphinx itself warns about gets Sphinx’s warning
+instead.</p>
+</dd></dl>
+
+</section>
+<section id="the-api-pages">
+<h2>The API pages<a class="headerlink" href="#the-api-pages" title="Link to this heading">¶</a></h2>
+<p>These values are for <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">apidoc</span></code>, the command that writes the API
+pages of a project: one page for each namespace or folder, and a root page
+that lists them (<a class="reference internal" href="../user-guide/apidoc.html"><span class="doc">Writing the API pages: scmd apidoc</span></a>). A build checks the values
+too. A value of a type that Sphinx itself warns about gets Sphinx’s warning,
+as for every other value; an <code class="docutils literal notranslate"><span class="pre">int</span></code> where a <code class="docutils literal notranslate"><span class="pre">bool</span></code> is expected is not one
+of them, and gets the <code class="docutils literal notranslate"><span class="pre">mat.config</span></code> warning below. Another value that is not
+valid gives a build one
+<code class="docutils literal notranslate"><span class="pre">mat.config</span></code> warning that says it is used only by <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">apidoc</span></code>, and
+the build goes on; only <a class="reference internal" href="#confval-matlab_apidoc_output_dir"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_apidoc_output_dir</span></code></a> can stop an
+HTML build. Changing one reads no page again. The command reads paths
+relative to the folder of <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>.</p>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_apidoc_output_dir">
+<span class="sig-name descname"><span class="pre">matlab_apidoc_output_dir</span></span><a class="headerlink" href="#confval-matlab_apidoc_output_dir" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+</dl>
+<p>The folder of the API pages. HTML builds read it too: they remove the
+HTML of an API page whose source is gone. A build reads it relative to
+the Sphinx source folder, which is the folder of <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> unless
+<code class="docutils literal notranslate"><span class="pre">sphinx-build</span> <span class="pre">-c</span></code> names another one. A value that is not a <code class="docutils literal notranslate"><span class="pre">str</span></code> or
+<code class="docutils literal notranslate"><span class="pre">None</span></code> stops an HTML build at the start, with a <code class="docutils literal notranslate"><span class="pre">ConfigError</span></code>.</p>
+<p>The removal works from the pages that an earlier build has seen. When you
+set the value for the first time, run one full build (<code class="docutils literal notranslate"><span class="pre">sphinx-build</span> <span class="pre">-E</span></code>)
+before you delete any API page; a build that only finds the setting
+changed reads no page, and so removes no HTML.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_apidoc_separate">
+<span class="sig-name descname"><span class="pre">matlab_apidoc_separate</span></span><a class="headerlink" href="#confval-matlab_apidoc_separate" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">False</span></code></dd>
+</dl>
+<p>Give every listed file a page of its own, named by its path; the
+namespace and folder pages then list those pages in toctrees.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_apidoc_maxdepth">
+<span class="sig-name descname"><span class="pre">matlab_apidoc_maxdepth</span></span><a class="headerlink" href="#confval-matlab_apidoc_maxdepth" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">int</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">4</span></code></dd>
+</dl>
+<p>The <code class="docutils literal notranslate"><span class="pre">:maxdepth:</span></code> of the toctrees of the API pages: 1 or more, or
+<code class="docutils literal notranslate"><span class="pre">-1</span></code> for no limit.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_apidoc_tocfile">
+<span class="sig-name descname"><span class="pre">matlab_apidoc_tocfile</span></span><a class="headerlink" href="#confval-matlab_apidoc_tocfile" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">&quot;index&quot;</span></code></dd>
+</dl>
+<p>The name of the root page, as a document name: <code class="docutils literal notranslate"><span class="pre">&quot;index&quot;</span></code> is the page
+<code class="docutils literal notranslate"><span class="pre">index</span></code>. It must not be empty or hold <code class="docutils literal notranslate"><span class="pre">/</span></code> or <code class="docutils literal notranslate"><span class="pre">\</span></code>. A namespace or
+folder page whose name the root page would take is given another one, so
+<code class="docutils literal notranslate"><span class="pre">&quot;global&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;root-2&quot;</span></code> is a good value.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_apidoc_templatedir">
+<span class="sig-name descname"><span class="pre">matlab_apidoc_templatedir</span></span><a class="headerlink" href="#confval-matlab_apidoc_templatedir" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+</dl>
+<p>A folder of templates that replace the default ones, relative to the
+folder of <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>. A template in it replaces the default of the same
+name and the others stay; the names and the variables are listed in
+<a class="reference internal" href="../user-guide/apidoc.html"><span class="doc">Writing the API pages: scmd apidoc</span></a>. The folder must exist.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_apidoc_remove_old">
+<span class="sig-name descname"><span class="pre">matlab_apidoc_remove_old</span></span><a class="headerlink" href="#confval-matlab_apidoc_remove_old" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">True</span></code></dd>
+</dl>
+<p>Remove the API pages that an earlier run wrote and that are no longer
+pages. Only a file that carries the command’s marker line is removed.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_apidoc_group">
+<span class="sig-name descname"><span class="pre">matlab_apidoc_group</span></span><a class="headerlink" href="#confval-matlab_apidoc_group" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">&quot;namespace&quot;</span></code></dd>
+</dl>
+<p>How files are grouped into pages: <code class="docutils literal notranslate"><span class="pre">&quot;namespace&quot;</span></code> gives one page to each
+namespace, whatever folders it is spread over, and one to the global
+namespace, titled Global; <code class="docutils literal notranslate"><span class="pre">&quot;folder&quot;</span></code> gives one page to each folder
+that has a file or a sidecar doc to list. A class folder gets no page:
+its files are on the page of the folder above. The root page lists the
+pages of every group in one list.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_apidoc_page_size">
+<span class="sig-name descname"><span class="pre">matlab_apidoc_page_size</span></span><a class="headerlink" href="#confval-matlab_apidoc_page_size" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">int</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">100</span></code></dd>
+</dl>
+<p>The most items, files and sidecar docs, on one namespace or folder page,
+1 or more. A group with more gets several pages, each titled with the
+numbers of its first and last item. Which page an item is on can change
+when files are added or removed.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_apidoc_private">
+<span class="sig-name descname"><span class="pre">matlab_apidoc_private</span></span><a class="headerlink" href="#confval-matlab_apidoc_private" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">False</span></code></dd>
+</dl>
+<p>List the files below a <code class="docutils literal notranslate"><span class="pre">private</span></code> folder, but for those
+<a class="reference internal" href="warnings.html#files-matlab-cannot-call"><span class="std std-ref">MATLAB cannot call</span></a>, such as a class.
+Sidecar docs in a <code class="docutils literal notranslate"><span class="pre">private</span></code> folder are listed either way, and so are the
+files of a plain folder below it that <a class="reference internal" href="#confval-matlab_src_search_path"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_search_path</span></code></a>
+lists.</p>
+</dd></dl>
+
+</section>
+<section id="the-api-check">
+<h2>The API check<a class="headerlink" href="#the-api-check" title="Link to this heading">¶</a></h2>
+<p>These values are for the builder <code class="docutils literal notranslate"><span class="pre">matlab-api-check</span></code>, which looks for
+objects without help (<a class="reference internal" href="../user-guide/api-check.html"><span class="doc">Checking the help text: matlab-api-check</span></a>). A wrong value, a
+rule or a section that does not exist included, stops the check with an
+error. Another build gets Sphinx’s own warning or one <code class="docutils literal notranslate"><span class="pre">mat.config</span></code>
+warning for it, and goes on. Changing one reads no page again.</p>
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_api_check_rules">
+<span class="sig-name descname"><span class="pre">matlab_api_check_rules</span></span><a class="headerlink" href="#confval-matlab_api_check_rules" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">dict</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">{}</span></code></dd>
+</dl>
+<p>A severity for each rule it names, <code class="docutils literal notranslate"><span class="pre">&quot;error&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;warning&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;ignore&quot;</span></code>. Every other rule keeps its default:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 15.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Rule</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it wants</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td><p>error</p></td>
+<td><p>A function, class, script or app has a first help line.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">method-description</span></code></p></td>
+<td><p>error</p></td>
+<td><p>A method has a first help line.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">property-description</span></code></p></td>
+<td><p>warning</p></td>
+<td><p>A property has a comment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">event-description</span></code></p></td>
+<td><p>warning</p></td>
+<td><p>An event has a comment.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inputs</span></code>, <code class="docutils literal notranslate"><span class="pre">outputs</span></code>, <code class="docutils literal notranslate"><span class="pre">name-value</span></code></p></td>
+<td><p>error</p></td>
+<td><p>The help has a section for them, or each has a comment in an
+<code class="docutils literal notranslate"><span class="pre">arguments</span></code> block.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">example</span></code>, <code class="docutils literal notranslate"><span class="pre">method-example</span></code></p></td>
+<td><p>warning</p></td>
+<td><p>The help has an example section.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sidecar-documented</span></code></p></td>
+<td><p>error</p></td>
+<td><p>A page renders the sidecar doc: the root page, one that a toctree
+includes, or an orphan.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sidecar-links</span></code></p></td>
+<td><p>error</p></td>
+<td><p>The links and images of a sidecar doc exist.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_api_check_ignore_patterns">
+<span class="sig-name descname"><span class="pre">matlab_api_check_ignore_patterns</span></span><a class="headerlink" href="#confval-matlab_api_check_ignore_patterns" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">[]</span></code></dd>
+</dl>
+<p>Glob patterns of path references not to check, such as
+<code class="docutils literal notranslate"><span class="pre">/+pkg/Cls.m.helper</span></code>, with the rules of
+<a class="reference internal" href="#confval-matlab_src_exclude_patterns"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_exclude_patterns</span></code></a>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_api_check_files">
+<span class="sig-name descname"><span class="pre">matlab_api_check_files</span></span><a class="headerlink" href="#confval-matlab_api_check_files" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">str</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+</dl>
+<p>The files to check, as paths or glob patterns below the project root, with
+the rules of <a class="reference internal" href="#confval-matlab_src_exclude_patterns"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_exclude_patterns</span></code></a>: <code class="docutils literal notranslate"><span class="pre">/</span></code> separates
+folders, also on Windows. <code class="docutils literal notranslate"><span class="pre">None</span></code> for every file. A folder ends with <code class="docutils literal notranslate"><span class="pre">/</span></code>
+and takes every file below it. A <code class="docutils literal notranslate"><span class="pre">str</span></code> is a list
+separated by commas or line breaks, as <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">matlab_api_check_files=a.m,b.m</span></code>
+gives it. There a name with a comma is written with <code class="docutils literal notranslate"><span class="pre">?</span></code> in its place:
+<a class="reference internal" href="../user-guide/api-check.html#api-check-command-line"><span class="std std-ref">On the command line</span></a>.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_api_check_files_from">
+<span class="sig-name descname"><span class="pre">matlab_api_check_files_from</span></span><a class="headerlink" href="#confval-matlab_api_check_files_from" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">None</span></code></dd>
+</dl>
+<p>A text file with one more entry of <a class="reference internal" href="#confval-matlab_api_check_files"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_api_check_files</span></code></a> on
+each line, such as a list of changed files. A comma separates nothing
+there. The file is read as UTF-8, from the working folder when the path is
+relative. A file that cannot be read stops the check; another build does
+not read it.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_api_check_ignore_unmatched">
+<span class="sig-name descname"><span class="pre">matlab_api_check_ignore_unmatched</span></span><a class="headerlink" href="#confval-matlab_api_check_ignore_unmatched" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">bool</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">False</span></code></dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">True</span></code>: an entry that selects no file does not fail the check.</p>
+</dd></dl>
+
+<dl class="std confval">
+<dt class="sig sig-object std" id="confval-matlab_api_check_section_labels">
+<span class="sig-name descname"><span class="pre">matlab_api_check_section_labels</span></span><a class="headerlink" href="#confval-matlab_api_check_section_labels" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><code class="docutils literal notranslate"><span class="pre">dict</span></code></dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><code class="docutils literal notranslate"><span class="pre">{}</span></code></dd>
+</dl>
+<p>For each section it names, the labels that start it, in place of the
+built-in ones. The sections are <code class="docutils literal notranslate"><span class="pre">inputs</span></code>, <code class="docutils literal notranslate"><span class="pre">outputs</span></code>, <code class="docutils literal notranslate"><span class="pre">name-value</span></code>
+and <code class="docutils literal notranslate"><span class="pre">example</span></code>. A label is text without <code class="docutils literal notranslate"><span class="pre">:</span></code>, matched in any case. The
+entry <code class="docutils literal notranslate"><span class="pre">&quot;&lt;built-in&gt;&quot;</span></code> adds the built-in labels.</p>
+</dd></dl>
+
+</section>
+<section id="removed-values">
+<h2>Removed values<a class="headerlink" href="#removed-values" title="Link to this heading">¶</a></h2>
+<p>These values are gone. Each stops the build with an error that says
+what to do instead.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Instead</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">matlab_src_dir</span></code></p></td>
+<td><p>Set <a class="reference internal" href="#confval-matlab_src_code_project_root"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_code_project_root</span></code></a>, relative to the Sphinx
+source folder, and list the folders to document in
+<a class="reference internal" href="#confval-matlab_src_search_path"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_search_path</span></code></a> and
+<a class="reference internal" href="#confval-matlab_src_off_path_folders"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_off_path_folders</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">matlab_src_include_patterns</span></code></p></td>
+<td><p>List the folders of MATLAB’s search path in
+<a class="reference internal" href="#confval-matlab_src_search_path"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_search_path</span></code></a>, and the other folders to document in
+<a class="reference internal" href="#confval-matlab_src_off_path_folders"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_off_path_folders</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">matlab_keep_package_prefix</span></code></p></td>
+<td><p>Nothing: objects are referenced by path, which keeps <code class="docutils literal notranslate"><span class="pre">+</span></code>, and
+signatures show MATLAB names, without <code class="docutils literal notranslate"><span class="pre">+</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">matlab_short_links</span></code></p></td>
+<td><p>Nothing: signatures show MATLAB names by default.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">matlab_src_encoding</span></code></p></td>
+<td><p>Set <a class="reference internal" href="#confval-matlab_src_fallback_encoding"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_fallback_encoding</span></code></a>, which is used only for
+files that are not valid UTF-8.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">matlab_link_shadowed_files_to_chooser_pages</span></code></p></td>
+<td><p>Nothing: a MATLAB name links the file that MATLAB’s search path chooses.
+Link a shadowed file by its path reference, and set
+<a class="reference internal" href="#confval-matlab_warn_shadowed"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_warn_shadowed</span></code></a> to be told of each such name.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="warnings.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Warnings</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../user-guide/differences-from-matlab.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Where matlabdomain differs from MATLAB</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; the sphinxcontrib-matlabdomain team (see AUTHORS)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Configuration values</a><ul>
+<li><a class="reference internal" href="#the-project">The project</a><ul>
+<li><a class="reference internal" href="#confval-matlab_src_code_project_root"><code class="docutils literal notranslate"><span class="pre">matlab_src_code_project_root</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_src_search_path"><code class="docutils literal notranslate"><span class="pre">matlab_src_search_path</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_src_off_path_folders"><code class="docutils literal notranslate"><span class="pre">matlab_src_off_path_folders</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_src_search_path_changes"><code class="docutils literal notranslate"><span class="pre">matlab_src_search_path_changes</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_src_exclude_patterns"><code class="docutils literal notranslate"><span class="pre">matlab_src_exclude_patterns</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_src_sidecar_suffixes"><code class="docutils literal notranslate"><span class="pre">matlab_src_sidecar_suffixes</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_src_fallback_encoding"><code class="docutils literal notranslate"><span class="pre">matlab_src_fallback_encoding</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_version"><code class="docutils literal notranslate"><span class="pre">matlab_version</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-pages">The pages</a><ul>
+<li><a class="reference internal" href="#confval-matlab_show_property_default_value"><code class="docutils literal notranslate"><span class="pre">matlab_show_property_default_value</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_show_property_specs"><code class="docutils literal notranslate"><span class="pre">matlab_show_property_specs</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_auto_link"><code class="docutils literal notranslate"><span class="pre">matlab_auto_link</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_class_signature"><code class="docutils literal notranslate"><span class="pre">matlab_class_signature</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_add_namespace_names"><code class="docutils literal notranslate"><span class="pre">matlab_add_namespace_names</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_inherited_members"><code class="docutils literal notranslate"><span class="pre">matlab_inherited_members</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_external_names"><code class="docutils literal notranslate"><span class="pre">matlab_external_names</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_warn_shadowed"><code class="docutils literal notranslate"><span class="pre">matlab_warn_shadowed</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-html-output">The HTML output</a><ul>
+<li><a class="reference internal" href="#confval-matlab_stable_urls"><code class="docutils literal notranslate"><span class="pre">matlab_stable_urls</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-api-pages">The API pages</a><ul>
+<li><a class="reference internal" href="#confval-matlab_apidoc_output_dir"><code class="docutils literal notranslate"><span class="pre">matlab_apidoc_output_dir</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_apidoc_separate"><code class="docutils literal notranslate"><span class="pre">matlab_apidoc_separate</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_apidoc_maxdepth"><code class="docutils literal notranslate"><span class="pre">matlab_apidoc_maxdepth</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_apidoc_tocfile"><code class="docutils literal notranslate"><span class="pre">matlab_apidoc_tocfile</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_apidoc_templatedir"><code class="docutils literal notranslate"><span class="pre">matlab_apidoc_templatedir</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_apidoc_remove_old"><code class="docutils literal notranslate"><span class="pre">matlab_apidoc_remove_old</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_apidoc_group"><code class="docutils literal notranslate"><span class="pre">matlab_apidoc_group</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_apidoc_page_size"><code class="docutils literal notranslate"><span class="pre">matlab_apidoc_page_size</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_apidoc_private"><code class="docutils literal notranslate"><span class="pre">matlab_apidoc_private</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-api-check">The API check</a><ul>
+<li><a class="reference internal" href="#confval-matlab_api_check_rules"><code class="docutils literal notranslate"><span class="pre">matlab_api_check_rules</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_api_check_ignore_patterns"><code class="docutils literal notranslate"><span class="pre">matlab_api_check_ignore_patterns</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_api_check_files"><code class="docutils literal notranslate"><span class="pre">matlab_api_check_files</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_api_check_files_from"><code class="docutils literal notranslate"><span class="pre">matlab_api_check_files_from</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_api_check_ignore_unmatched"><code class="docutils literal notranslate"><span class="pre">matlab_api_check_ignore_unmatched</span></code></a></li>
+<li><a class="reference internal" href="#confval-matlab_api_check_section_labels"><code class="docutils literal notranslate"><span class="pre">matlab_api_check_section_labels</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#removed-values">Removed values</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/mat_urls.js?v=9ff80ab8"></script>
+    </body>
+</html>

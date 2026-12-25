@@ -1,0 +1,1111 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Release notes" href="../CHANGES.html"><link rel="prev" title="Known issues" href="../reference/known-issues.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Architecture - sphinxcontrib-matlabdomain documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">sphinxcontrib-matlabdomain  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">sphinxcontrib-matlabdomain  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/quickstart.html">Setting up documentation: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">quickstart</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/building.html">Loading the extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/search-path.html">The search path</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/directives-and-roles.html">Directives and roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/auto-directives.html">Auto directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/help-text.html">Help text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/sidecars.html">Sidecar docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/stable-addresses.html">Stable addresses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/apidoc.html">Writing the API pages: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">apidoc</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/api-check.html">Checking the help text: <code class="docutils literal notranslate"><span class="pre">matlab-api-check</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/skills.html">Agent skills: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">skills</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/differences-from-matlab.html">Where matlabdomain differs from MATLAB</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/configuration.html">Configuration values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/warnings.html">Warnings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/known-issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Architecture</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Changes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGES.html">Release notes</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/developer-guide/architecture.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="architecture">
+<h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">¶</a></h1>
+<p>sphinxcontrib-matlabdomain documents a MATLAB project with Sphinx. It reads the project’s files, names each object, writes its description into a page and links the pages. It also ships the <code class="docutils literal notranslate"><span class="pre">matlab-api-check</span></code> builder and <code class="docutils literal notranslate"><span class="pre">scmd</span></code>, with the commands <code class="docutils literal notranslate"><span class="pre">apidoc</span></code>, <code class="docutils literal notranslate"><span class="pre">quickstart</span></code> and <code class="docutils literal notranslate"><span class="pre">skills</span></code>.</p>
+<p>The spec beside each module, <code class="docutils literal notranslate"><span class="pre">sphinxcontrib/matlab/&lt;module&gt;.md</span></code>, is the authority for its interface. “Module” and “package” mean Python ones; MATLAB things keep their <code class="docutils literal notranslate"><span class="pre">GLOSSARY.md</span></code> names. The ADRs in <code class="docutils literal notranslate"><span class="pre">.agents/adr/</span></code> give the reasons for the hard decisions.</p>
+<section id="what-a-build-does">
+<h2>What a build does<a class="headerlink" href="#what-a-build-does" title="Link to this heading">¶</a></h2>
+<p>A build handles the project’s files in two stages.</p>
+<ul class="simple">
+<li><p><strong>The index stage</strong> runs once, at <code class="docutils literal notranslate"><span class="pre">builder-inited</span></code>. It walks the project, and each file’s file type classifies and names the file; an unchanged file keeps its classification. The result is the <code class="docutils literal notranslate"><span class="pre">ProjectIndex</span></code>.</p></li>
+<li><p><strong>The parse stage</strong> runs while Sphinx reads pages. A documenter, or a directive that describes a member by hand, asks <code class="docutils literal notranslate"><span class="pre">objects</span></code> for a file’s object, and the file type parses the file on that first request. The object is kept for the rest of the build, in this process only.</p></li>
+</ul>
+<section id="one-file-from-the-walk-to-its-page">
+<h3>One file, from the walk to its page<a class="headerlink" href="#one-file-from-the-walk-to-its-page" title="Link to this heading">¶</a></h3>
+<p>Take the function file <code class="docutils literal notranslate"><span class="pre">+pkg/area.m</span></code>, and a page that holds <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">mat:autofunction::</span> <span class="pre">pkg.area</span></code>.</p>
+<ol class="arabic simple">
+<li><p><strong>It is classified.</strong> <code class="docutils literal notranslate"><span class="pre">walk</span></code> finds the file. The <code class="docutils literal notranslate"><span class="pre">.m</span></code> file type looks for the first line of code; it starts with <code class="docutils literal notranslate"><span class="pre">function</span></code>, and no code follows the function, so the object type is <code class="docutils literal notranslate"><span class="pre">function</span></code>.</p></li>
+<li><p><strong>It is named.</strong> <code class="docutils literal notranslate"><span class="pre">+pkg</span></code> is a namespace folder, so the MATLAB name is <code class="docutils literal notranslate"><span class="pre">pkg.area</span></code>. The path reference, which identifies the file, is <code class="docutils literal notranslate"><span class="pre">/+pkg/area.m</span></code>. The index stage ends here, and the file is not parsed yet.</p></li>
+<li><p><strong>It is parsed.</strong> Sphinx reads the page. The documenter looks <code class="docutils literal notranslate"><span class="pre">pkg.area</span></code> up in the index, finds the file and asks <code class="docutils literal notranslate"><span class="pre">objects</span></code> for its object. Now the file type parses the file. The object is kept for the rest of this build, and not for the next one.</p></li>
+<li><p><strong>It is described.</strong> The documenter writes a <code class="docutils literal notranslate"><span class="pre">mat:function</span></code> directive with the help text as its content, and <code class="docutils literal notranslate"><span class="pre">embedded</span></code> parses that into the page. The page records note which page describes the file.</p></li>
+<li><p><strong>It is linked.</strong> A role on another page, such as <code class="docutils literal notranslate"><span class="pre">:mat:func:`pkg.area`</span> </code>, finds the description in the page records. An HTML build also writes the stable address <code class="docutils literal notranslate"><span class="pre">mat/name/pkg.area</span></code>.</p></li>
+</ol>
+<p>In the next build an unchanged <code class="docutils literal notranslate"><span class="pre">area.m</span></code> keeps its classification. If it was edited, <code class="docutils literal notranslate"><span class="pre">domain</span></code> has Sphinx read the page again, and the file is parsed again.</p>
+</section>
+<section id="the-steps-of-a-build">
+<h3>The steps of a build<a class="headerlink" href="#the-steps-of-a-build" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">setup()</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">extension.setup_with(app,</span> <span class="pre">file_types,</span> <span class="pre">pages)</span></code> registers and connects everything.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">config-inited</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">config</span></code> refuses unknown and removed <code class="docutils literal notranslate"><span class="pre">matlab_*</span></code> names and checks the values every build uses. Then <code class="docutils literal notranslate"><span class="pre">sidecars</span></code> adds the sidecar docs below the Sphinx source folder to <code class="docutils literal notranslate"><span class="pre">exclude_patterns</span></code>. It must happen here: Sphinx compares the stored config with the new one before <code class="docutils literal notranslate"><span class="pre">builder-inited</span></code>, so a later change would make every build read every page.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">builder-inited</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">config</span></code> checks the builder’s values: a bad one is an error when this builder uses it, a <code class="docutils literal notranslate"><span class="pre">mat.config</span></code> warning when not. <code class="docutils literal notranslate"><span class="pre">domain</span></code> runs the index stage and makes a new <code class="docutils literal notranslate"><span class="pre">ObjectStore</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">env-get-outdated</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">domain</span></code> names the pages to read again. A page is read again if it rendered a project file that changed or cannot be read, or describes a member of that file by hand. A page that looked a name up is also read again when a file, folder or sidecar doc was added or removed, or a file changed its object type. A page with only roles is written again, not read again.</p></li>
+<li><p><strong>Reading.</strong> A documenter notes in the <code class="docutils literal notranslate"><span class="pre">PageRecords</span></code> each project file it rendered, with its stamp and parse-stage warnings. A <code class="docutils literal notranslate"><span class="pre">-j</span></code> worker has its own <code class="docutils literal notranslate"><span class="pre">ObjectStore</span></code>; its <code class="docutils literal notranslate"><span class="pre">PageRecords</span></code> come back through <code class="docutils literal notranslate"><span class="pre">merge_domaindata</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">env-updated</span></code></strong>, in the main process. <code class="docutils literal notranslate"><span class="pre">domain</span></code> reconciles the page records and reports <code class="docutils literal notranslate"><span class="pre">mat.duplicate</span></code> and the parse-stage warnings, each once per file, in every build.</p></li>
+<li><p><strong>Writing and <code class="docutils literal notranslate"><span class="pre">build-finished</span></code>.</strong> Roles resolve against the page records, and <code class="docutils literal notranslate"><span class="pre">external</span></code> against other projects. <code class="docutils literal notranslate"><span class="pre">html_output</span></code> writes the stable address files and the inventory; <code class="docutils literal notranslate"><span class="pre">api_check.builder</span></code> sets the exit status.</p></li>
+</ol>
+<p>These mechanisms are <code class="docutils literal notranslate"><span class="pre">big-update</span></code>’s, which pass the characterization suite; the specs name what differs.</p>
+</section>
+<section id="what-is-kept-between-builds">
+<h3>What is kept between builds<a class="headerlink" href="#what-is-kept-between-builds" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">env.domaindata[&quot;mat&quot;]</span></code> holds the <code class="docutils literal notranslate"><span class="pre">ProjectIndex</span></code> and the <code class="docutils literal notranslate"><span class="pre">PageRecords</span></code>, and <code class="docutils literal notranslate"><span class="pre">DATA_VERSION</span></code> guards both. No parsed object is kept, so the stored data loads whatever the file types are. Sphinx purges a page’s records before it reads the page again.</p>
+<p>A file keeps its classification, and is not read for it again, while these are unchanged:</p>
+<ul class="simple">
+<li><p>its stamp: the modification time in nanoseconds, and the size;</p></li>
+<li><p>the names of the other files in its folder with the same stem, such as <code class="docutils literal notranslate"><span class="pre">area.mexa64</span></code> beside <code class="docutils literal notranslate"><span class="pre">area.m</span></code>;</p></li>
+<li><p>its read settings: the encoding, the MATLAB version and the file type’s own settings.</p></li>
+</ul>
+<p>A file that could not be read is always read again.</p>
+<p>Sphinx saves the environment only in a build that reads a page or writes one again. A build that does neither keeps the index of the last saved build, so a file that changed since then is classified again in every build until one is saved. The pages are the same either way: the comparison with the older index only finds more changes.</p>
+</section>
+<section id="where-a-warning-goes">
+<h3>Where a warning goes<a class="headerlink" href="#where-a-warning-goes" title="Link to this heading">¶</a></h3>
+<p>Every <code class="docutils literal notranslate"><span class="pre">mat.*</span></code> warning goes through <code class="docutils literal notranslate"><span class="pre">reporting</span></code> to Sphinx’s logger. A module that does not import Sphinx returns its warnings as data (<code class="docutils literal notranslate"><span class="pre">model.ProjectWarning</span></code>), and a module above it gives them to <code class="docutils literal notranslate"><span class="pre">reporting</span></code>.</p>
+<p>The table shows where the warnings about the project, its pages and the config are reported. Each is reported once at that point, also with <code class="docutils literal notranslate"><span class="pre">-j</span></code>. <code class="docutils literal notranslate"><span class="pre">html_output</span></code>, <code class="docutils literal notranslate"><span class="pre">api_check.builder</span></code> and the <code class="docutils literal notranslate"><span class="pre">scmd</span></code> commands report their own.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>A warning from</p></th>
+<th class="head"><p>Is kept in</p></th>
+<th class="head"><p>Is reported</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the walk, the naming</p></td>
+<td><p>nothing; it is found again in every build</p></td>
+<td><p>at <code class="docutils literal notranslate"><span class="pre">builder-inited</span></code>, in every build</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classify</span></code></p></td>
+<td><p>the file’s record</p></td>
+<td><p>at <code class="docutils literal notranslate"><span class="pre">builder-inited</span></code>, in every build</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parse</span></code></p></td>
+<td><p>the page records, by file</p></td>
+<td><p>at <code class="docutils literal notranslate"><span class="pre">env-updated</span></code>, once per file, in every build</p></td>
+</tr>
+<tr class="row-odd"><td><p>a page (an argument that finds nothing, a wrong object type)</p></td>
+<td><p>nothing</p></td>
+<td><p>where it happens, with page and line; Sphinx replays a worker’s log</p></td>
+</tr>
+<tr class="row-even"><td><p>the page records (<code class="docutils literal notranslate"><span class="pre">mat.duplicate</span></code>)</p></td>
+<td><p>nothing; it is found again in every build</p></td>
+<td><p>at <code class="docutils literal notranslate"><span class="pre">env-updated</span></code>, in every build</p></td>
+</tr>
+<tr class="row-odd"><td><p>the config</p></td>
+<td><p>nothing</p></td>
+<td><p>at <code class="docutils literal notranslate"><span class="pre">config-inited</span></code> and <code class="docutils literal notranslate"><span class="pre">builder-inited</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="layers">
+<h2>Layers<a class="headerlink" href="#layers" title="Link to this heading">¶</a></h2>
+<p>The modules form 17 layers. From top to bottom they fall into five groups:</p>
+<ul class="simple">
+<li><p><strong>Layers 14 to 17, the tools and the entry points:</strong> the <code class="docutils literal notranslate"><span class="pre">scmd</span></code> commands, the API check, and <code class="docutils literal notranslate"><span class="pre">setup()</span></code> in <code class="docutils literal notranslate"><span class="pre">extension</span></code>.</p></li>
+<li><p><strong>Layers 10 to 13, the pages:</strong> the auto directives, sidecar docs, links to other projects and the extra HTML files.</p></li>
+<li><p><strong>Layers 8 and 9, the domain:</strong> the Sphinx domain <code class="docutils literal notranslate"><span class="pre">mat</span></code>, with the page records, help text and config it and the pages use.</p></li>
+<li><p><strong>Layers 5 to 7, the project:</strong> the file types, the walk, the index and the parsed objects.</p></li>
+<li><p><strong>Layers 1 to 4, the base:</strong> naming rules, file helpers, the data classes and the file-type contract.</p></li>
+</ul>
+<p>Three rules hold for every layer.</p>
+<ul class="simple">
+<li><p><strong>Imports go down.</strong> A module imports only modules in lower layers, never one in its own layer. Imports inside functions and under <code class="docutils literal notranslate"><span class="pre">TYPE_CHECKING</span></code> count. import-linter checks this rule against the layers contract in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> (see “The import contract” below).</p></li>
+<li><p><strong>Calls go down.</strong> A function calls its own module, the modules it imports, and the parts <code class="docutils literal notranslate"><span class="pre">setup()</span></code> gave its module. Those parts lie lower too: <code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">objects</span></code> call the file types (layer 5), and <code class="docutils literal notranslate"><span class="pre">folder_documenters</span></code> calls the documenters (layers 11 and 12). A part is called only through a contract defined at or below its caller, never looked up in a registry.</p></li>
+<li><p><strong>Sphinx comes in through <code class="docutils literal notranslate"><span class="pre">setup()</span></code> only.</strong> Sphinx and docutils call the package only through what <code class="docutils literal notranslate"><span class="pre">setup()</span></code> gave them: event callbacks, the domain, directives, roles, a post-transform and the builder. The lowest module that can hold each one defines it, and only <code class="docutils literal notranslate"><span class="pre">extension.setup_with()</span></code> connects it.</p></li>
+</ul>
+<p>Code does not recurse: loops use an explicit stack, <code class="docutils literal notranslate"><span class="pre">os.walk</span></code> with pruning, or the tree-sitter cursor and query API. Re-entry through Sphinx and docutils is bounded (flag F4 of the <a class="reference external" href="https://github.com/sphinx-contrib/matlabdomain/blob/1.0-rc/.scratch/big-update-try-2/module-map-notes.md">module-map notes</a>).</p>
+<p><strong>Parts are passed in, never stored.</strong> A module that needs parts has one function that takes them: <code class="docutils literal notranslate"><span class="pre">domain.domain_class(file_types)</span></code>, <code class="docutils literal notranslate"><span class="pre">config.checks(file_types)</span></code>, <code class="docutils literal notranslate"><span class="pre">sidecars.exclusion(file_types)</span></code>, <code class="docutils literal notranslate"><span class="pre">folder_documenters.directives(documenters)</span></code>. <code class="docutils literal notranslate"><span class="pre">setup_with()</span></code> calls each once. A callback reaches the file types, the index and the parsed objects through <code class="docutils literal notranslate"><span class="pre">domain.of(env)</span></code>, never through a module-level variable. The <code class="docutils literal notranslate"><span class="pre">config-inited</span></code> callbacks run before a domain instance exists; they get the file types from <code class="docutils literal notranslate"><span class="pre">setup_with()</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Modules</p></th>
+<th class="head"><p>What the layer is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>17</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cli</span></code>, <code class="docutils literal notranslate"><span class="pre">extension</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scmd</span></code>; <code class="docutils literal notranslate"><span class="pre">setup()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">quickstart</span></code></p></td>
+<td><p>The quickstart tool.</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">api_check</span></code>, <code class="docutils literal notranslate"><span class="pre">apidoc</span></code>, <code class="docutils literal notranslate"><span class="pre">skills</span></code></p></td>
+<td><p>Tools.</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">command</span></code></p></td>
+<td><p>What the <code class="docutils literal notranslate"><span class="pre">scmd</span></code> commands share.</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">folder_documenters</span></code>, <code class="docutils literal notranslate"><span class="pre">external</span></code>, <code class="docutils literal notranslate"><span class="pre">html_output</span></code></p></td>
+<td><p>Folder and namespace pages; other projects; what an HTML build writes besides pages.</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">class_documenters</span></code>, <code class="docutils literal notranslate"><span class="pre">filetype_pages</span></code></p></td>
+<td><p>Auto directives for classes and their members. A file type’s own page module, in <code class="docutils literal notranslate"><span class="pre">filetype_pages</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">documenters</span></code>, <code class="docutils literal notranslate"><span class="pre">sidecars</span></code></p></td>
+<td><p>Auto directives for files (functions, scripts, plain files) and the page part of the contract; sidecar docs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">embedded</span></code></p></td>
+<td><p>Project text rendered into a page.</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p></td>
+<td><p>The Sphinx domain <code class="docutils literal notranslate"><span class="pre">mat</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">page_records</span></code>, <code class="docutils literal notranslate"><span class="pre">help_text</span></code>, <code class="docutils literal notranslate"><span class="pre">config</span></code></p></td>
+<td><p>What the pages hold; help text as reST; the <code class="docutils literal notranslate"><span class="pre">matlab_*</span></code> table.</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">objects</span></code></p></td>
+<td><p>The parse stage: a file’s parsed object, on first request.</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">index</span></code>, <code class="docutils literal notranslate"><span class="pre">file_type_list</span></code></p></td>
+<td><p>The index stage: every file classified and named. The list of the file types the package ships.</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">filetypes</span></code>, <code class="docutils literal notranslate"><span class="pre">resolution</span></code>, <code class="docutils literal notranslate"><span class="pre">reporting</span></code>, <code class="docutils literal notranslate"><span class="pre">walk</span></code></p></td>
+<td><p>The file types (<code class="docutils literal notranslate"><span class="pre">.m</span></code>, <code class="docutils literal notranslate"><span class="pre">.mlapp</span></code>); the lookup order; the one place that gives a warning to Sphinx; the walk over the project.</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">filetype</span></code></p></td>
+<td><p>The project part of the file-type contract.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model</span></code></p></td>
+<td><p>The data that crosses module boundaries: object types, warnings, parsed objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">output_names</span></code>, <code class="docutils literal notranslate"><span class="pre">owned_files</span></code>, <code class="docutils literal notranslate"><span class="pre">file_text</span></code>, <code class="docutils literal notranslate"><span class="pre">container</span></code></p></td>
+<td><p>Small helpers about files: names of files the package writes, files it owns, reading a project file as text, reading a zip container.</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">naming</span></code>, <code class="docutils literal notranslate"><span class="pre">package_version</span></code></p></td>
+<td><p>Every naming rule; the package’s version. Standard library only.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>The project model runs without Sphinx.</strong> Layers 1 to 7, except <code class="docutils literal notranslate"><span class="pre">reporting</span></code>, do not import Sphinx or docutils. Nor do <code class="docutils literal notranslate"><span class="pre">page_records</span></code>, <code class="docutils literal notranslate"><span class="pre">help_text</span></code>, <code class="docutils literal notranslate"><span class="pre">apidoc.pages</span></code>, <code class="docutils literal notranslate"><span class="pre">api_check.rules</span></code>, <code class="docutils literal notranslate"><span class="pre">quickstart.detect</span></code> and <code class="docutils literal notranslate"><span class="pre">quickstart.report</span></code>. So the <code class="docutils literal notranslate"><span class="pre">scmd</span></code> tools can index and parse a project without a Sphinx application.</p>
+<p><strong>The core and the tools.</strong> The core, the file types, their page modules and their list <code class="docutils literal notranslate"><span class="pre">file_type_list</span></code> are layers 1 to 13, and the tools sit above them, so neither can import a tool. The core is those layers without the file types, their page modules and <code class="docutils literal notranslate"><span class="pre">file_type_list</span></code> (the glossary’s <strong>Core</strong>). <code class="docutils literal notranslate"><span class="pre">extension</span></code> gives Sphinx the core and the API check’s builder; <code class="docutils literal notranslate"><span class="pre">cli</span></code> gives <code class="docutils literal notranslate"><span class="pre">scmd</span></code> its commands; neither imports the other. <code class="docutils literal notranslate"><span class="pre">config</span></code> imports no tool, though its table lists the tools’ <code class="docutils literal notranslate"><span class="pre">matlab_*</span></code> names too, so every run must know every name.</p>
+<p><strong>The package root.</strong> <code class="docutils literal notranslate"><span class="pre">sphinxcontrib/matlab/__init__.py</span></code> holds <code class="docutils literal notranslate"><span class="pre">__version__</span></code> and a <code class="docutils literal notranslate"><span class="pre">setup(app)</span></code> that imports <code class="docutils literal notranslate"><span class="pre">extension</span></code> only when Sphinx calls it. So importing a low module loads only the version lookup.</p>
+<section id="what-sphinx-calls">
+<h3>What Sphinx calls<a class="headerlink" href="#what-sphinx-calls" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sphinx calls</p></th>
+<th class="head"><p>Defined in</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">setup(app)</span></code></p></td>
+<td><p>the package root, then <code class="docutils literal notranslate"><span class="pre">extension</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">config-inited</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">config</span></code>, then <code class="docutils literal notranslate"><span class="pre">sidecars</span></code>, then <code class="docutils literal notranslate"><span class="pre">class_documenters</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">builder-inited</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">config</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span></code>, <code class="docutils literal notranslate"><span class="pre">html_output</span></code>, <code class="docutils literal notranslate"><span class="pre">api_check.builder</span></code> (in this order)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">env-get-outdated</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain</span></code>, <code class="docutils literal notranslate"><span class="pre">html_output</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">env-updated</span></code>, <code class="docutils literal notranslate"><span class="pre">warn-missing-reference</span></code>, the domain’s methods (<code class="docutils literal notranslate"><span class="pre">process_doc</span></code> among them)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>directives and roles</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain</span></code>, <code class="docutils literal notranslate"><span class="pre">documenters</span></code>, <code class="docutils literal notranslate"><span class="pre">sidecars</span></code>, <code class="docutils literal notranslate"><span class="pre">class_documenters</span></code>, <code class="docutils literal notranslate"><span class="pre">folder_documenters</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">missing-reference</span></code>, a post-transform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">external</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doctree-read</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sidecars</span></code> (the heading slugs of Markdown sidecar docs)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">env-get-updated</span></code>, <code class="docutils literal notranslate"><span class="pre">html-page-context</span></code>, <code class="docutils literal notranslate"><span class="pre">html-collect-pages</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">html_output</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">build-finished</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">html_output</span></code>, <code class="docutils literal notranslate"><span class="pre">api_check.builder</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>the builder <code class="docutils literal notranslate"><span class="pre">matlab-api-check</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">api_check.builder</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>the callbacks of a file type’s page part</p></td>
+<td><p>its page module</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="file-types">
+<h2>File types<a class="headerlink" href="#file-types" title="Link to this heading">¶</a></h2>
+<p>Every file type, <code class="docutils literal notranslate"><span class="pre">.m</span></code> included, plugs in through one contract; the core never names one. <code class="docutils literal notranslate"><span class="pre">file_type_list.file_types()</span></code> lists the project parts, <code class="docutils literal notranslate"><span class="pre">extension.pages()</span></code> lists the page parts, and <code class="docutils literal notranslate"><span class="pre">setup()</span></code> passes both in. There is no registry, and importing a file type’s module registers nothing.</p>
+<p><strong>The project part</strong> is a <code class="docutils literal notranslate"><span class="pre">FileType</span></code> (<code class="docutils literal notranslate"><span class="pre">filetype</span></code>, layer 4). It reads files and imports no Sphinx, so <code class="docutils literal notranslate"><span class="pre">scmd</span></code> uses it too. It declares its <code class="docutils literal notranslate"><span class="pre">extensions</span></code>, its <code class="docutils literal notranslate"><span class="pre">object_types</span></code>, its <code class="docutils literal notranslate"><span class="pre">member_separator</span></code> and its <code class="docutils literal notranslate"><span class="pre">settings</span></code>, whose names start with <code class="docutils literal notranslate"><span class="pre">matlab_</span></code>. <code class="docutils literal notranslate"><span class="pre">classify</span></code> does as little as it must and gives the object type, <code class="docutils literal notranslate"><span class="pre">name</span></code> gives the MATLAB name, and <code class="docutils literal notranslate"><span class="pre">parse</span></code> gives the object with its members. A project part imports only layers 1 to 4 and its own parser library, keeps no state and imports no other file type.</p>
+<p><strong>The page part</strong> is needed when a file type’s objects are of a class the core does not render. It is a <code class="docutils literal notranslate"><span class="pre">Pages</span></code> value (<code class="docutils literal notranslate"><span class="pre">documenters</span></code>): the documenters, and the callbacks Sphinx must call for these objects. The core’s own documenters come the same way, as <code class="docutils literal notranslate"><span class="pre">documenters.PAGES</span></code> and <code class="docutils literal notranslate"><span class="pre">class_documenters.PAGES</span></code>. A page module is <code class="docutils literal notranslate"><span class="pre">filetype_pages/&lt;file</span> <span class="pre">type&gt;.py</span></code>, in layer 12. It imports its own file type and the core up to layer 11, and no other file type or page module; the Imports line of its spec says so, and check 4 of the diagram test holds it.</p>
+<p><strong>The guard.</strong> The core calls a file type only through <code class="docutils literal notranslate"><span class="pre">classify_file</span></code>, <code class="docutils literal notranslate"><span class="pre">name_file</span></code> and <code class="docutils literal notranslate"><span class="pre">parse_file</span></code> of <code class="docutils literal notranslate"><span class="pre">filetype</span></code>.</p>
+<ul class="simple">
+<li><p>A file that cannot be read, or an exception in <code class="docutils literal notranslate"><span class="pre">classify</span></code> or <code class="docutils literal notranslate"><span class="pre">name</span></code>, gives one <code class="docutils literal notranslate"><span class="pre">mat.parse_error</span></code>, and the file has no classification. Folder listings and API pages leave it out.</p></li>
+<li><p>An exception in <code class="docutils literal notranslate"><span class="pre">parse</span></code>, or a result that breaks the contract (<code class="docutils literal notranslate"><span class="pre">filetype.md</span></code> lists the checks), gives one <code class="docutils literal notranslate"><span class="pre">mat.parse_error</span></code>, and the object is documented without content.</p></li>
+</ul>
+<p><strong>What the core derives</strong> from the parts:</p>
+<ul class="simple">
+<li><p>which files the walk takes, and how a path reference splits;</p></li>
+<li><p>the config table;</p></li>
+<li><p>the directive <code class="docutils literal notranslate"><span class="pre">mat:&lt;name&gt;</span></code> and role <code class="docutils literal notranslate"><span class="pre">:mat:&lt;role&gt;:</span></code> of each object type, and the auto directives;</p></li>
+<li><p>the documenter a folder listing uses;</p></li>
+<li><p>the words of API pages, the API check and the quickstart report.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">setup_with()</span></code> refuses parts that clash or are incomplete, so a file type cannot be half there:</p>
+<ul class="simple">
+<li><p>an extension given twice;</p></li>
+<li><p>two different object types of one name, or a taken name;</p></li>
+<li><p>a setting not starting with <code class="docutils literal notranslate"><span class="pre">matlab_</span></code>;</p></li>
+<li><p>two documenters for one object class;</p></li>
+<li><p>an object type whose object class no documenter renders.</p></li>
+</ul>
+<p><strong>Adding a file type</strong> is its own modules and one line in <code class="docutils literal notranslate"><span class="pre">file_type_list.file_types()</span></code>. If its objects need pages of their own, it adds a page module in <code class="docutils literal notranslate"><span class="pre">filetype_pages/</span></code> and one line in <code class="docutils literal notranslate"><span class="pre">extension.pages()</span></code>. No other module changes. The first page module also turns on its package in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>: the layer <code class="docutils literal notranslate"><span class="pre">(filetype_pages)</span></code> loses its parentheses and the package joins “The commands import no page code”, which import-linter refuses for a package that does not exist. Simulink is not in 1.0 (decision 7), but the contract must be ready for it. A made-up file type in the tests, built from outside the package, proves it.</p>
+</section>
+<section id="the-diagram">
+<h2>The diagram<a class="headerlink" href="#the-diagram" title="Link to this heading">¶</a></h2>
+<p>One row per layer, top to bottom as in the contract. A module may import any module in a row below it, and none in its own row or above. Dashed arrows are calls to parts that <code class="docutils literal notranslate"><span class="pre">setup()</span></code> passed in. Two settings make mermaid draw each layer as a row: <code class="docutils literal notranslate"><span class="pre">&quot;layout&quot;:</span> <span class="pre">&quot;dagre&quot;</span></code> in the first line, and <code class="docutils literal notranslate"><span class="pre">direction</span> <span class="pre">TB</span></code> in every layer box (flag F11 of the notes).</p>
+<pre  class="mermaid">
+        %%{init: {&quot;layout&quot;: &quot;dagre&quot;, &quot;flowchart&quot;: {&quot;nodeSpacing&quot;: 20, &quot;rankSpacing&quot;: 40}}}%%
+flowchart TB
+    sphinx([&quot;Sphinx&quot;])
+    scmd([&quot;scmd&quot;])
+
+    subgraph L17[&quot;17&quot;]
+        direction TB
+        cli
+        extension
+    end
+    subgraph L16[&quot;16&quot;]
+        direction TB
+        quickstart
+    end
+    subgraph L15[&quot;15&quot;]
+        direction TB
+        api_check
+        apidoc
+        skills
+    end
+    subgraph L14[&quot;14&quot;]
+        direction TB
+        command
+    end
+    subgraph L13[&quot;13&quot;]
+        direction TB
+        folder_documenters
+        external
+        html_output
+    end
+    subgraph L12[&quot;12&quot;]
+        direction TB
+        class_documenters
+        filetype_pages
+    end
+    subgraph L11[&quot;11&quot;]
+        direction TB
+        documenters
+        sidecars
+    end
+    subgraph L10[&quot;10&quot;]
+        direction TB
+        embedded
+    end
+    subgraph L09[&quot;9&quot;]
+        direction TB
+        domain
+    end
+    subgraph L08[&quot;8&quot;]
+        direction TB
+        page_records
+        help_text
+        config
+    end
+    subgraph L07[&quot;7&quot;]
+        direction TB
+        objects
+    end
+    subgraph L06[&quot;6&quot;]
+        direction TB
+        index
+        file_type_list
+    end
+    subgraph L05[&quot;5&quot;]
+        direction TB
+        filetypes
+        resolution
+        reporting
+        walk
+    end
+    subgraph L04[&quot;4&quot;]
+        direction TB
+        filetype
+    end
+    subgraph L03[&quot;3&quot;]
+        direction TB
+        model
+    end
+    subgraph L02[&quot;2&quot;]
+        direction TB
+        output_names
+        owned_files
+        file_text
+        container
+    end
+    subgraph L01[&quot;1&quot;]
+        direction TB
+        naming
+        package_version
+    end
+
+    L17 --&gt; L16 --&gt; L15 --&gt; L14 --&gt; L13 --&gt; L12 --&gt; L11 --&gt; L10 --&gt; L09
+    L09 --&gt; L08 --&gt; L07 --&gt; L06 --&gt; L05 --&gt; L04 --&gt; L03 --&gt; L02 --&gt; L01
+
+    scmd --&gt; cli
+    sphinx --&gt; extension
+    index -. &quot;classify, name&quot; .-&gt; filetypes
+    objects -. &quot;parse&quot; .-&gt; filetypes
+    folder_documenters -. &quot;render&quot; .-&gt; class_documenters
+    folder_documenters -. &quot;render&quot; .-&gt; documenters
+    </pre><p>GitHub renders the <code class="docutils literal notranslate"><span class="pre">mermaid</span></code> block as it is, and the docs build renders it with <code class="docutils literal notranslate"><span class="pre">sphinxcontrib-mermaid</span></code> and <code class="docutils literal notranslate"><span class="pre">myst-parser</span></code>.</p>
+<p><strong>The test checks the diagram; it does not generate it.</strong> <code class="docutils literal notranslate"><span class="pre">tests/test_architecture.py</span></code> reads the layers contract in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and this diagram, and asserts:</p>
+<ol class="arabic simple">
+<li><p>the rows of the diagram have unique ids, and top to bottom hold the modules of the contract’s layers; each row says <code class="docutils literal notranslate"><span class="pre">direction</span> <span class="pre">TB</span></code>, and the first line sets the <code class="docutils literal notranslate"><span class="pre">dagre</span></code> layout;</p></li>
+<li><p>the row arrows link each row to the next one and nothing else;</p></li>
+<li><p>an outside caller points only to <code class="docutils literal notranslate"><span class="pre">cli</span></code> or <code class="docutils literal notranslate"><span class="pre">extension</span></code>, and a dashed arrow goes from a higher row to a lower one;</p></li>
+<li><p>each module imports only the package modules that the Imports line of its spec lists; import-linter’s own graph gives its direct imports.</p></li>
+</ol>
+<p>On failure it prints the rows to paste. Checks 1 to 3 run now; check 4 starts for a module in the PR that brings it.</p>
+</section>
+<section id="the-import-contract">
+<h2>The import contract<a class="headerlink" href="#the-import-contract" title="Link to this heading">¶</a></h2>
+<p>The contract is <code class="docutils literal notranslate"><span class="pre">[tool.importlinter]</span></code> in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, rooted at <code class="docutils literal notranslate"><span class="pre">sphinxcontrib.matlab</span></code>. The layers contract uses <code class="docutils literal notranslate"><span class="pre">containers</span></code> and <code class="docutils literal notranslate"><span class="pre">exhaustive</span></code>, so a module in no layer fails, and it has no <code class="docutils literal notranslate"><span class="pre">ignored_imports</span></code>. Seven other contracts state these rules:</p>
+<ul class="simple">
+<li><p>Only the list of file types names a file type. The one other module that may is a file type’s page module, which imports its own; no page module ships in 1.0, so that exception matches nothing yet and does not count as unused.</p></li>
+<li><p>File types do not import each other.</p></li>
+<li><p>Only the <code class="docutils literal notranslate"><span class="pre">.m</span></code> parser imports tree-sitter.</p></li>
+<li><p>The project model does not import Sphinx or docutils.</p></li>
+<li><p>The commands import no page code.</p></li>
+<li><p>Only <code class="docutils literal notranslate"><span class="pre">quickstart.write</span></code> runs other programs.</p></li>
+<li><p>No module imports the package root.</p></li>
+</ul>
+<p>Four more set the order inside the packages.</p>
+<p>From the foundation PR on, import-linter runs in pre-commit and CI. A layer whose modules do not exist yet is in parentheses (optional) until its PR. <code class="docutils literal notranslate"><span class="pre">(filetype_pages)</span></code> stays optional in 1.0, because no page module ships.</p>
+</section>
+<section id="package-layout">
+<h2>Package layout<a class="headerlink" href="#package-layout" title="Link to this heading">¶</a></h2>
+<p>The code is one package, <code class="docutils literal notranslate"><span class="pre">sphinxcontrib/matlab/</span></code> (decision 15), so import-linter analyses only this package. The specs must stay out of the wheel (decision 14), and the skill folders’ <code class="docutils literal notranslate"><span class="pre">.md</span></code> files must stay in; from the foundation PR on, a wheel test checks both.</p>
+<p>The <a class="reference external" href="https://github.com/sphinx-contrib/matlabdomain/blob/1.0-rc/.scratch/big-update-try-2/module-map-notes.md">module-map notes</a> hold the line counts, PR sequence, layouts weighed, flags and prototype.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../CHANGES.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Release notes</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../reference/known-issues.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Known issues</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; the sphinxcontrib-matlabdomain team (see AUTHORS)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Architecture</a><ul>
+<li><a class="reference internal" href="#what-a-build-does">What a build does</a><ul>
+<li><a class="reference internal" href="#one-file-from-the-walk-to-its-page">One file, from the walk to its page</a></li>
+<li><a class="reference internal" href="#the-steps-of-a-build">The steps of a build</a></li>
+<li><a class="reference internal" href="#what-is-kept-between-builds">What is kept between builds</a></li>
+<li><a class="reference internal" href="#where-a-warning-goes">Where a warning goes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#layers">Layers</a><ul>
+<li><a class="reference internal" href="#what-sphinx-calls">What Sphinx calls</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#file-types">File types</a></li>
+<li><a class="reference internal" href="#the-diagram">The diagram</a></li>
+<li><a class="reference internal" href="#the-import-contract">The import contract</a></li>
+<li><a class="reference internal" href="#package-layout">Package layout</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/mat_urls.js?v=9ff80ab8"></script>
+    <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    </body>
+</html>

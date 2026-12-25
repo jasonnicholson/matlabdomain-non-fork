@@ -1,0 +1,838 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Help text" href="help-text.html"><link rel="prev" title="Directives and roles" href="directives-and-roles.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Auto directives - sphinxcontrib-matlabdomain documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">sphinxcontrib-matlabdomain  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">sphinxcontrib-matlabdomain  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Setting up documentation: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">quickstart</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Loading the extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="search-path.html">The search path</a></li>
+<li class="toctree-l1"><a class="reference internal" href="directives-and-roles.html">Directives and roles</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Auto directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="help-text.html">Help text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sidecars.html">Sidecar docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="stable-addresses.html">Stable addresses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apidoc.html">Writing the API pages: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">apidoc</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="api-check.html">Checking the help text: <code class="docutils literal notranslate"><span class="pre">matlab-api-check</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="skills.html">Agent skills: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">skills</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="differences-from-matlab.html">Where matlabdomain differs from MATLAB</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/configuration.html">Configuration values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/warnings.html">Warnings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/known-issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developer-guide/architecture.html">Architecture</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Changes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGES.html">Release notes</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/user-guide/auto-directives.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="auto-directives">
+<h1>Auto directives<a class="headerlink" href="#auto-directives" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is a pre-release. The auto directives of functions, scripts, plain
+files, classes and their members, folders and namespaces work;
+<a class="reference internal" href="sidecars.html"><span class="doc">Sidecar docs</span></a> have a directive of their own.</p>
+</div>
+<p>An auto directive documents a file from its code: it reads the file’s
+signature and its <a class="reference internal" href="help-text.html"><span class="doc">Help text</span></a>, and writes the description that
+<a class="reference internal" href="directives-and-roles.html"><span class="doc">Directives and roles</span></a> describes, as if you had written it by hand.</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">mat:autofunction</span><span class="p">::</span> geom.area
+
+<span class="p">..</span> <span class="ow">mat:autoscript</span><span class="p">::</span> /examples/setup_path.m
+</pre></div>
+</div>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Directive</p></th>
+<th class="head"><p>Documents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autofunction</span></code></p></td>
+<td><p>a function file, as <code class="docutils literal notranslate"><span class="pre">mat:function</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autoscript</span></code></p></td>
+<td><p>a script, as <code class="docutils literal notranslate"><span class="pre">mat:script</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autodata</span></code></p></td>
+<td><p>a script, as <code class="docutils literal notranslate"><span class="pre">mat:data</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autoclass</span></code></p></td>
+<td><p>a class and its members, as <code class="docutils literal notranslate"><span class="pre">mat:class</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mat:automethod</span></code></p></td>
+<td><p>a method, as <code class="docutils literal notranslate"><span class="pre">mat:method</span></code>, or a static
+method, as <code class="docutils literal notranslate"><span class="pre">mat:staticmethod</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autoattribute</span></code>,</p></td>
+<td><p>a property or an enumeration member, as</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autoenum</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mat:attribute</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autoevent</span></code></p></td>
+<td><p>an event, as <code class="docutils literal notranslate"><span class="pre">mat:event</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autoapplication</span></code></p></td>
+<td><p>an App Designer app, a <code class="docutils literal notranslate"><span class="pre">.mlapp</span></code> file, as
+<code class="docutils literal notranslate"><span class="pre">mat:application</span></code> (<a class="reference internal" href="#apps">Apps</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autofolder</span></code></p></td>
+<td><p>a folder, as <code class="docutils literal notranslate"><span class="pre">mat:folder</span></code>, and with
+<code class="docutils literal notranslate"><span class="pre">:members:</span></code> its files</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mat:autonamespace</span></code></p></td>
+<td><p>a namespace, as <code class="docutils literal notranslate"><span class="pre">mat:namespace</span></code>, and with
+<code class="docutils literal notranslate"><span class="pre">:members:</span></code> the files of all its folders</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mat:auto&lt;type&gt;</span></code></p></td>
+<td><p>a file of another file type, as
+<code class="docutils literal notranslate"><span class="pre">mat:&lt;type&gt;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;type&gt;</span></code> is the name of an object type that a file-type extension brings,
+not a file’s extension. The extension brings the object types of <code class="docutils literal notranslate"><span class="pre">.m</span></code>
+files and of apps only, so a plain file has an auto directive only when an installed
+file-type extension brings one; <code class="docutils literal notranslate"><span class="pre">mat:automd5</span></code> is no directive.</p>
+<section id="what-to-write">
+<h2>What to write<a class="headerlink" href="#what-to-write" title="Link to this heading">¶</a></h2>
+<p>The argument names one file, as a role’s text does: a MATLAB name, such as
+<code class="docutils literal notranslate"><span class="pre">geom.area</span></code>, or a path, which starts with <code class="docutils literal notranslate"><span class="pre">/</span></code>, <code class="docutils literal notranslate"><span class="pre">./</span></code> or <code class="docutils literal notranslate"><span class="pre">../</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">/+geom/area.m</span></code> (<a class="reference internal" href="directives-and-roles.html#writing-a-path"><span class="std std-ref">Writing a path</span></a>). A signature may follow the name:
+<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">mat:autofunction::</span> <span class="pre">area(r)</span></code> shows <code class="docutils literal notranslate"><span class="pre">r</span></code> in place of what the code
+declares, and <code class="docutils literal notranslate"><span class="pre">-&gt;</span> <span class="pre">a</span></code> after it shows a result. An argument that cannot be
+read, such as <code class="docutils literal notranslate"><span class="pre">area(r</span></code> with its <code class="docutils literal notranslate"><span class="pre">(</span></code> unclosed, warns <code class="docutils literal notranslate"><span class="pre">mat.directive</span></code>, as
+for a directive written by hand.</p>
+<p>On a Markdown page, write an auto directive in an <code class="docutils literal notranslate"><span class="pre">eval-rst</span></code> block: it writes
+reST, which MyST would read as Markdown.</p>
+<p>The content of the directive is written after the help text, as more text
+of the description:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">mat:autofunction</span><span class="p">::</span> geom.area
+
+   An example:
+
+<span class="p">   ..</span> <span class="ow">code-block</span><span class="p">::</span> matlab
+
+      a = geom.area(2);
+</pre></div>
+</div>
+<p>Each directive documents objects of its own type only. A name that finds a
+file of another type warns <code class="docutils literal notranslate"><span class="pre">mat.directive</span></code> and documents nothing:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>index.rst:4: WARNING: [sphinxcontrib-matlabdomain] mat:autofunction cannot document /examples/setup_path.m, whose object type is script, not function [mat.directive]
+</pre></div>
+</div>
+<p>A file that cannot be read is documented without help text, as the
+directive’s own type. When several files have the name, the directive takes the
+one that MATLAB runs, whatever its type (<a class="reference internal" href="directives-and-roles.html#which-file-a-name-finds"><span class="std std-ref">Which file a name finds</span></a>). A
+name that finds nothing warns <code class="docutils literal notranslate"><span class="pre">mat.not_found</span></code> and documents nothing. For a
+name written almost right, such as <code class="docutils literal notranslate"><span class="pre">tools/scale.m</span></code>, the warning says what to
+write (<a class="reference internal" href="directives-and-roles.html#almost-right"><span class="std std-ref">A name written almost right</span></a>). See <a class="reference internal" href="../reference/warnings.html"><span class="doc">Warnings</span></a>.</p>
+</section>
+<section id="function-class-or-script">
+<span id="id1"></span><h2>Function, class or script<a class="headerlink" href="#function-class-or-script" title="Link to this heading">¶</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">.m</span></code> file is what MATLAB makes of it. Its first line of code decides, that
+is, the first line that is not empty and not a comment (a line that starts
+with <code class="docutils literal notranslate"><span class="pre">...</span></code> is one):</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>The file</p></th>
+<th class="head"><p>Is</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>starts with <code class="docutils literal notranslate"><span class="pre">function</span></code></p></td>
+<td><p>a function</p></td>
+</tr>
+<tr class="row-odd"><td><p>starts with <code class="docutils literal notranslate"><span class="pre">classdef</span></code></p></td>
+<td><p>a class</p></td>
+</tr>
+<tr class="row-even"><td><p>starts with any other code</p></td>
+<td><p>a script</p></td>
+</tr>
+<tr class="row-odd"><td><p>starts with local functions, and has code</p></td>
+<td><p>a script. Its help text is the</p></td>
+</tr>
+<tr class="row-even"><td><p>after them</p></td>
+<td><p>comment block at its top; without
+one it has none</p></td>
+</tr>
+<tr class="row-odd"><td><p>has comments and no code, beside a MEX</p></td>
+<td><p>a function: the documentation of</p></td>
+</tr>
+<tr class="row-even"><td><p>file or a P-file of the same name</p></td>
+<td><p>that file</p></td>
+</tr>
+<tr class="row-odd"><td><p>has comments and no code, otherwise</p></td>
+<td><p>a script</p></td>
+</tr>
+<tr class="row-even"><td><p>is empty</p></td>
+<td><p>a script, with a
+<code class="docutils literal notranslate"><span class="pre">mat.empty_code_file</span></code> warning</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A file with a syntax error is what its first line of code says, and is
+documented as far as it could be read, with a <code class="docutils literal notranslate"><span class="pre">mat.invalid_matlab</span></code> warning.
+A function file with leftover code outside its functions, such as <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">1;</span></code>
+after the last <code class="docutils literal notranslate"><span class="pre">end</span></code> of <code class="docutils literal notranslate"><span class="pre">area.m</span></code>, is refused by MATLAB when one of them has
+the name of the file. It is a function too, and the warning gives the line of
+the code.
+A P-file or a MEX file without a <code class="docutils literal notranslate"><span class="pre">.m</span></code> file is not documented.</p>
+<p>A file that starts with <code class="docutils literal notranslate"><span class="pre">function</span></code> or <code class="docutils literal notranslate"><span class="pre">classdef</span></code> and declares neither, such
+as <code class="docutils literal notranslate"><span class="pre">function</span> <span class="pre">=</span> <span class="pre">1;</span></code>, is none of the three, and MATLAB refuses it. It gets one
+<code class="docutils literal notranslate"><span class="pre">mat.invalid_matlab</span></code> warning and is in no listing. <code class="docutils literal notranslate"><span class="pre">mat:autofunction</span></code> or
+<code class="docutils literal notranslate"><span class="pre">mat:autoclass</span></code> documents it as an object without content: the name and the
+anchor, no arguments, no members and no help text.</p>
+<section id="files-matlab-reads-by-name">
+<span id="id2"></span><h3>Files MATLAB reads by name<a class="headerlink" href="#files-matlab-reads-by-name" title="Link to this heading">¶</a></h3>
+<p>MATLAB and Simulink look for some files by their name, letter case included:</p>
+<ul class="simple">
+<li><p>in a plain folder, <code class="docutils literal notranslate"><span class="pre">startup.m</span></code>, <code class="docutils literal notranslate"><span class="pre">finish.m</span></code>, <code class="docutils literal notranslate"><span class="pre">pathdef.m</span></code>,
+<code class="docutils literal notranslate"><span class="pre">matlabrc.m</span></code>, <code class="docutils literal notranslate"><span class="pre">slblocks.m</span></code>, <code class="docutils literal notranslate"><span class="pre">sl_customization.m</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rtwmakecfg.m</span></code>;</p></li>
+<li><p>in a plain folder and in a namespace folder, <code class="docutils literal notranslate"><span class="pre">Contents.m</span></code>.</p></li>
+</ul>
+<p>There, such a file has no MATLAB name: a directive or a role finds it only by
+its path, as in <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">mat:autoscript::</span> <span class="pre">/tools/startup.m</span></code>. No listing shows it
+unless <code class="docutils literal notranslate"><span class="pre">:members:</span></code> names the file, and no warning is given about its
+name, its encoding or its code.
+Anywhere else a file of that name is an ordinary file: <code class="docutils literal notranslate"><span class="pre">/+pkg/startup.m</span></code>
+is the function <code class="docutils literal notranslate"><span class="pre">pkg.startup</span></code>, and <code class="docutils literal notranslate"><span class="pre">/&#64;Shape/finish.m</span></code> is a method.</p>
+</section>
+</section>
+<section id="the-signature">
+<h2>The signature<a class="headerlink" href="#the-signature" title="Link to this heading">¶</a></h2>
+<p>The signature of a function shows the names of its inputs, as the
+<code class="docutils literal notranslate"><span class="pre">function</span></code> line declares them: <code class="docutils literal notranslate"><span class="pre">area(r,</span> <span class="pre">n)</span></code>. A function without inputs
+shows <code class="docutils literal notranslate"><span class="pre">()</span></code>. Outputs and what an <code class="docutils literal notranslate"><span class="pre">arguments</span></code> block declares are not
+shown.</p>
+<p>When the first line of the help text is the function’s name with its
+arguments, that line is the signature and is not shown as help:</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="k">function</span><span class="w"> </span>out<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span>varargin<span class="p">)</span>
+<span class="c">% area(r, n) -&gt; a</span>
+<span class="c">%</span>
+<span class="c">% AREA The area of a regular polygon.</span>
+</pre></div>
+</div>
+<p>shows <code class="docutils literal notranslate"><span class="pre">area(r,</span> <span class="pre">n)</span> <span class="pre">-&gt;</span> <span class="pre">a</span></code>. The name may follow names that end in a dot,
+such as its namespace: <code class="docutils literal notranslate"><span class="pre">geom.area(r,</span> <span class="pre">n)</span></code>. As in Sphinx’s autodoc, only
+the last name must be the function’s; the names before it are not checked.
+A first line that is the name alone is left out too,
+and the signature is then the code’s. A line with more text after the
+parentheses, or with <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> but no parentheses, stays help text. A signature
+written in the directive, arguments or <code class="docutils literal notranslate"><span class="pre">-&gt;</span> <span class="pre">a</span></code> alone, wins over the help
+line. Set Sphinx’s <code class="docutils literal notranslate"><span class="pre">autodoc_docstring_signature</span> <span class="pre">=</span> <span class="pre">False</span></code> to keep the
+first line as help.</p>
+</section>
+<section id="options">
+<h2>Options<a class="headerlink" href="#options" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">:no-index:</span></code> (or its old name <code class="docutils literal notranslate"><span class="pre">:noindex:</span></code>) writes the description
+without an anchor and an index entry, as for a directive written by hand.
+It takes no value: <code class="docutils literal notranslate"><span class="pre">:no-index:</span> <span class="pre">false</span></code> is an error, as are a value on
+<code class="docutils literal notranslate"><span class="pre">:undoc-members:</span></code> and <code class="docutils literal notranslate"><span class="pre">:show-inheritance:</span></code>.
+<code class="docutils literal notranslate"><span class="pre">autodoc_default_options</span></code> in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> gives every auto directive the
+options of its names; <code class="docutils literal notranslate"><span class="pre">:no-&lt;option&gt;:</span></code> turns one off for one directive. An
+option a directive does not have is an error:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>index.rst:5: ERROR: [sphinxcontrib-matlabdomain] An option to mat:autofunction is either unknown or has an invalid value: unknown option 'members' [mat.directive]
+</pre></div>
+</div>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mat:autoclass</span></code> documents a class: its flags, its signature,
+its help text and, with <code class="docutils literal notranslate"><span class="pre">:members:</span></code>, its members in sections. The class
+has an entry in the table of contents of its page, as a Python class has;
+Sphinx’s <code class="docutils literal notranslate"><span class="pre">toc_object_entries</span></code> and <code class="docutils literal notranslate"><span class="pre">toc_object_entries_show_parents</span></code>
+apply.</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">mat:autoclass</span><span class="p">::</span> geom.Circle
+   <span class="nc">:members:</span>
+   <span class="nc">:show-inheritance:</span>
+</pre></div>
+</div>
+<p>The class line shows the flags <code class="docutils literal notranslate"><span class="pre">abstract</span></code> and <code class="docutils literal notranslate"><span class="pre">sealed</span></code> when the class’s
+<code class="docutils literal notranslate"><span class="pre">Abstract</span></code> and <code class="docutils literal notranslate"><span class="pre">Sealed</span></code> attributes are true; no other class attribute
+is shown. <code class="docutils literal notranslate"><span class="pre">:show-inheritance:</span></code> writes a line <code class="docutils literal notranslate"><span class="pre">Bases:</span></code> with the
+superclasses in the order of the <code class="docutils literal notranslate"><span class="pre">classdef</span></code> line. One of the project
+links to its description; another, such as <code class="docutils literal notranslate"><span class="pre">handle</span></code>, is written as a role
+a person writes, so it links when a page or intersphinx describes it.</p>
+<p>The signature shows no arguments, unless <a class="reference internal" href="../reference/configuration.html#confval-matlab_class_signature"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_class_signature</span></code></a>
+is on or the directive gives them (<code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">mat:autoclass::</span> <span class="pre">Circle(r)</span></code>). With
+the setting, it shows the names of the constructor’s inputs, or the
+arguments of the first line of the constructor’s help when that line is a
+signature, as for a function. The constructor is the method named like
+the class file.</p>
+<p>Sphinx’s <code class="docutils literal notranslate"><span class="pre">autoclass_content</span></code> decides the help text: <code class="docutils literal notranslate"><span class="pre">&quot;class&quot;</span></code> (the
+default) the class’s, <code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code> the class’s and then the constructor’s,
+<code class="docutils literal notranslate"><span class="pre">&quot;init&quot;</span></code> the constructor’s, or the class’s when the constructor has
+none. With <code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;init&quot;</span></code> the constructor gets no section of its
+own.</p>
+<section id="the-members">
+<h3>The members<a class="headerlink" href="#the-members" title="Link to this heading">¶</a></h3>
+<p>The members are written in up to five sections, in this order:
+“Constructor Summary”, “Property Summary”, “Enumeration Values”, “Method
+Summary” and “Event Summary”. A section without a member is not written.
+Within a section they follow <code class="docutils literal notranslate"><span class="pre">:member-order:</span></code>, else
+<code class="docutils literal notranslate"><span class="pre">autodoc_member_order</span></code>: <code class="docutils literal notranslate"><span class="pre">alphabetical</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">bysource</span></code>
+(the order of the class file, then the methods in files of their own in a
+class folder, by file name, also when the class file declares them), or
+<code class="docutils literal notranslate"><span class="pre">groupwise</span></code>, which puts static methods before the other methods.
+<code class="docutils literal notranslate"><span class="pre">get.</span></code> and <code class="docutils literal notranslate"><span class="pre">set.</span></code> methods and converters with a dotted name are no
+members.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:members:</span></code></p></td>
+<td><p>the public members with help text;
+<code class="docutils literal notranslate"><span class="pre">:members:</span> <span class="pre">a,</span> <span class="pre">b</span></code> the members named,
+whatever their access</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">:undoc-members:</span></code></p></td>
+<td><p>members without help text too; an
+enumeration member is listed without help</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:exclude-members:</span> <span class="pre">a,</span> <span class="pre">b</span></code></p></td>
+<td><p>leaves these out</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">:private-members:</span></code></p></td>
+<td><p>private members too, or those named</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:protected-members:</span></code></p></td>
+<td><p>protected members too, or those named</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">:hidden-members:</span></code></p></td>
+<td><p>members with <code class="docutils literal notranslate"><span class="pre">Hidden</span></code> true too, or those
+named</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:access-list-members:</span></code></p></td>
+<td><p>members whose access is a list of classes,
+such as <code class="docutils literal notranslate"><span class="pre">{?Friend}</span></code>, too; with names, those
+whose list names one of them, with or
+without <code class="docutils literal notranslate"><span class="pre">?</span></code>. <code class="docutils literal notranslate"><span class="pre">:friend-members:</span></code> is its
+old name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">:inherited-members:</span></code></p></td>
+<td><p>the members inherited from the classes of
+the project, with
+<a class="reference internal" href="../reference/configuration.html#confval-matlab_inherited_members"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_inherited_members</span></code></a> on;
+<code class="docutils literal notranslate"><span class="pre">:inherited-members:</span> <span class="pre">Base</span></code> stops at
+<code class="docutils literal notranslate"><span class="pre">Base</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">:member-order:</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">alphabetical</span></code>, <code class="docutils literal notranslate"><span class="pre">groupwise</span></code> or
+<code class="docutils literal notranslate"><span class="pre">bysource</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">:show-inheritance:</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">Bases:</span></code> line</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Which access a member has is read from <code class="docutils literal notranslate"><span class="pre">Access</span></code>, <code class="docutils literal notranslate"><span class="pre">GetAccess</span></code> and, for
+an event, <code class="docutils literal notranslate"><span class="pre">ListenAccess</span></code>. A private level needs <code class="docutils literal notranslate"><span class="pre">:private-members:</span></code>, a
+protected one <code class="docutils literal notranslate"><span class="pre">:protected-members:</span></code>, whatever else the member has; then a
+hidden member needs <code class="docutils literal notranslate"><span class="pre">:hidden-members:</span></code>. A name in <code class="docutils literal notranslate"><span class="pre">:members:</span></code> that the
+class does not have warns <code class="docutils literal notranslate"><span class="pre">mat.not_found</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>index.rst:4: WARNING: [sphinxcontrib-matlabdomain] missing attribute radius in object /+geom/Circle.m [mat.not_found]
+</pre></div>
+</div>
+<p>An inherited member is described under the class that inherits it
+(<code class="docutils literal notranslate"><span class="pre">geom.Circle.area</span></code> for a method of <code class="docutils literal notranslate"><span class="pre">Shape</span></code>), with a line “Inherited
+from” that links to the class it comes from; its help text keeps the file
+and lines of that class. A class inherits what the first superclass, depth-first,
+declares; the constructor, enumeration members and private members are not
+inherited. <code class="docutils literal notranslate"><span class="pre">:inherited-members:</span></code> in <code class="docutils literal notranslate"><span class="pre">autodoc_default_options</span></code> while
+<a class="reference internal" href="../reference/configuration.html#confval-matlab_inherited_members"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_inherited_members</span></code></a> is off warns once for the build. The
+<code class="docutils literal notranslate"><span class="pre">Bases:</span></code> line and the “Inherited from” line link to a class of the
+project as a role does: under <code class="docutils literal notranslate"><span class="pre">-n</span></code>, a class that no page describes warns
+that the reference target is not found.</p>
+<p>A member’s description shows what its block says:</p>
+<ul class="simple">
+<li><p>a method: its inputs, without a first <code class="docutils literal notranslate"><span class="pre">obj</span></code> or <code class="docutils literal notranslate"><span class="pre">self</span></code> (a static
+method and the constructor keep it), and <code class="docutils literal notranslate"><span class="pre">abstract</span></code> and <code class="docutils literal notranslate"><span class="pre">sealed</span></code> when
+its <code class="docutils literal notranslate"><span class="pre">methods</span></code> block says so: a method declared without a body in a
+<code class="docutils literal notranslate"><span class="pre">methods</span> <span class="pre">(Abstract)</span></code> block is documented as abstract. A method in its
+own file of a class folder has the attributes the <code class="docutils literal notranslate"><span class="pre">classdef</span></code> file
+declares for it, and the help text and lines of its file. Its signature
+may come from the first line of its help, as for a function.</p></li>
+<li><p>a property: <code class="docutils literal notranslate"><span class="pre">abstract</span></code>, <code class="docutils literal notranslate"><span class="pre">constant</span></code>, <code class="docutils literal notranslate"><span class="pre">dependent</span></code> and <code class="docutils literal notranslate"><span class="pre">read-only</span></code>,
+then its size, class and validators (<a class="reference internal" href="../reference/configuration.html#confval-matlab_show_property_specs"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_show_property_specs</span></code></a>)
+and its default (<a class="reference internal" href="../reference/configuration.html#confval-matlab_show_property_default_value"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_show_property_default_value</span></code></a>):
+<code class="docutils literal notranslate"><span class="pre">Radius</span> <span class="pre">(1,1)</span> <span class="pre">double</span> <span class="pre">{mustBePositive}</span> <span class="pre">=</span> <span class="pre">1</span></code>. A property is read-only when
+it is not constant, its <code class="docutils literal notranslate"><span class="pre">SetAccess</span></code> (else its <code class="docutils literal notranslate"><span class="pre">Access</span></code>) is given and
+is not public, and it differs from its <code class="docutils literal notranslate"><span class="pre">GetAccess</span></code> (else its
+<code class="docutils literal notranslate"><span class="pre">Access</span></code>, public when neither is given).</p></li>
+<li><p>an enumeration member: its arguments, <code class="docutils literal notranslate"><span class="pre">Red</span> <span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">0)</span></code>, with
+<a class="reference internal" href="../reference/configuration.html#confval-matlab_show_property_default_value"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_show_property_default_value</span></code></a>.</p></li>
+<li><p>an event: its name.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">mat:automethod</span></code>, <code class="docutils literal notranslate"><span class="pre">mat:autoattribute</span></code>, <code class="docutils literal notranslate"><span class="pre">mat:autoenum</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mat:autoevent</span></code> document one member: <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">mat:automethod::</span> <span class="pre">Circle.area</span></code>,
+or <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">mat:autoattribute::</span> <span class="pre">/+geom/Circle.m.Radius</span></code>. In the content of a
+class, the member’s name alone is enough. A member that a class only
+inherits is documented on its own by its own class’s name
+(<code class="docutils literal notranslate"><span class="pre">Shape.area</span></code>), not by the name of the class that inherits it. <code class="docutils literal notranslate"><span class="pre">:annotation:</span> <span class="pre">text</span></code> writes
+<code class="docutils literal notranslate"><span class="pre">=</span> <span class="pre">text</span></code> after a property’s or an enumeration member’s name in place of
+what the code says; <code class="docutils literal notranslate"><span class="pre">:annotation:</span></code> without a value writes nothing there.</p>
+</section>
+</section>
+<section id="folders-and-namespaces">
+<h2>Folders and namespaces<a class="headerlink" href="#folders-and-namespaces" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mat:autofolder</span></code> describes a folder as <code class="docutils literal notranslate"><span class="pre">mat:folder</span></code> does, and
+<code class="docutils literal notranslate"><span class="pre">mat:autonamespace</span></code> a namespace as <code class="docutils literal notranslate"><span class="pre">mat:namespace</span></code> does. With
+<code class="docutils literal notranslate"><span class="pre">:members:</span></code> each lists files after the description, each written by the
+auto directive of its own type: a function as by <code class="docutils literal notranslate"><span class="pre">mat:autofunction</span></code>, a
+class with its members as by <code class="docutils literal notranslate"><span class="pre">mat:autoclass</span></code>, a script as by
+<code class="docutils literal notranslate"><span class="pre">mat:autoscript</span></code>.</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="p">..</span> <span class="ow">mat:autofolder</span><span class="p">::</span> /tools/
+   <span class="nc">:members:</span>
+
+<span class="p">..</span> <span class="ow">mat:autonamespace</span><span class="p">::</span> geom
+   <span class="nc">:members:</span>
+   <span class="nc">:undoc-members:</span>
+</pre></div>
+</div>
+<p>The argument of <code class="docutils literal notranslate"><span class="pre">mat:autofolder</span></code> is read as that of <code class="docutils literal notranslate"><span class="pre">mat:folder</span></code>: the
+path of a folder, which ends in <code class="docutils literal notranslate"><span class="pre">/</span></code>, with <code class="docutils literal notranslate"><span class="pre">/</span></code> for the project root. The
+argument of <code class="docutils literal notranslate"><span class="pre">mat:autonamespace</span></code> is the MATLAB name of a namespace, <code class="docutils literal notranslate"><span class="pre">a.b</span></code> for
+<code class="docutils literal notranslate"><span class="pre">/+a/+b/</span></code>. An argument of <code class="docutils literal notranslate"><span class="pre">mat:autofolder</span></code> that is no folder of the project
+warns <code class="docutils literal notranslate"><span class="pre">mat.not_found</span></code>, as for <code class="docutils literal notranslate"><span class="pre">mat:folder</span></code>, and nothing is described or
+listed. For <code class="docutils literal notranslate"><span class="pre">tools</span></code> the warning says to write <code class="docutils literal notranslate"><span class="pre">/tools/</span></code>, for <code class="docutils literal notranslate"><span class="pre">geom</span></code>
+<code class="docutils literal notranslate"><span class="pre">/+geom/</span></code>, and for a class folder the path of its class. A folder’s name may
+have parentheses, as <code class="docutils literal notranslate"><span class="pre">/v(2)/</span></code>; after a folder or a namespace, arguments in
+parentheses warn <code class="docutils literal notranslate"><span class="pre">mat.directive</span></code>. The directive takes <code class="docutils literal notranslate"><span class="pre">:synopsis:</span></code>,
+<code class="docutils literal notranslate"><span class="pre">:platform:</span></code> and <code class="docutils literal notranslate"><span class="pre">:deprecated:</span></code> as <code class="docutils literal notranslate"><span class="pre">mat:folder</span></code> does, and its content follows the
+description, outside it.</p>
+<p>What is listed:</p>
+<ul>
+<li><p>A folder listing has the files directly in the folder. A namespace
+listing has those of every folder of the namespace, and the class of each
+class folder directly in one of them. No listing goes into a subfolder:
+<code class="docutils literal notranslate"><span class="pre">private/</span></code>, a plain subfolder, a class folder in a folder listing and an
+inner namespace are not listed; give each its own directive. A private
+folder is listed when the directive names it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:members:</span></code> alone lists the files that their file type lists: the
+<a class="reference internal" href="#files-matlab-reads-by-name"><span class="std std-ref">files MATLAB reads by name</span></a> are not. The
+help of <code class="docutils literal notranslate"><span class="pre">Contents.m</span></code> is not shown as the folder’s. A
+<a class="reference internal" href="../reference/warnings.html#files-matlab-cannot-call"><span class="std std-ref">file MATLAB cannot call</span></a>, such as
+<code class="docutils literal notranslate"><span class="pre">/bad-name.m</span></code>, is not listed either. A file that cannot be
+classified, or is no function, class or script, is never listed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:members:</span> <span class="pre">a,</span> <span class="pre">b</span></code> lists the files named. A
+name is the file’s name, <code class="docutils literal notranslate"><span class="pre">area.m</span></code>, or its name without the extension,
+<code class="docutils literal notranslate"><span class="pre">area</span></code>, which names every file of that name in the folder, one for
+each file type that has one. A file that MATLAB reads by name is named with
+its extension: <code class="docutils literal notranslate"><span class="pre">:members:</span> <span class="pre">Contents.m</span></code>. A file MATLAB cannot call is
+listed when it is named, either way. Only files directly in the folder are
+named: an item with a <code class="docutils literal notranslate"><span class="pre">/</span></code> warns <code class="docutils literal notranslate"><span class="pre">mat.directive</span></code>, with the name to write.
+A name no file has warns <code class="docutils literal notranslate"><span class="pre">mat.not_found</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>index.rst:4: WARNING: [sphinxcontrib-matlabdomain] missing attribute mentioned in :members:: folder /tools/, attribute nosuch [mat.not_found]
+</pre></div>
+</div>
+</li>
+<li><p>A file without help text is listed with <code class="docutils literal notranslate"><span class="pre">:undoc-members:</span></code>.
+<code class="docutils literal notranslate"><span class="pre">:exclude-members:</span></code> leaves files out by name. The access options do
+nothing to a file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:member-order:</span></code> and <code class="docutils literal notranslate"><span class="pre">autodoc_member_order</span></code> order the files:
+<code class="docutils literal notranslate"><span class="pre">alphabetical</span></code> by the name without the extension, upper case first;
+<code class="docutils literal notranslate"><span class="pre">groupwise</span></code> by the documenter’s group (scripts and files of other
+types, then classes, then functions) and then by name; <code class="docutils literal notranslate"><span class="pre">bysource</span></code> by the path
+reference, which for a namespace puts its folders one after the other.</p></li>
+<li><p>When files of two folders of a namespace have one name, each is listed. The
+name links the one that MATLAB runs; link to the other by its path reference.</p></li>
+</ul>
+<p>The member options written at the listing reach every file it lists:
+<code class="docutils literal notranslate"><span class="pre">:undoc-members:</span></code>, <code class="docutils literal notranslate"><span class="pre">:exclude-members:</span></code>, <code class="docutils literal notranslate"><span class="pre">:member-order:</span></code>, the access
+options, <code class="docutils literal notranslate"><span class="pre">:inherited-members:</span></code>, <code class="docutils literal notranslate"><span class="pre">:show-inheritance:</span></code> and <code class="docutils literal notranslate"><span class="pre">:no-index:</span></code>
+reach a class in the listing as if written at its <code class="docutils literal notranslate"><span class="pre">mat:autoclass</span></code>, and
+the class always shows its members. A sidecar doc is not listed; see
+<a class="reference internal" href="sidecars.html"><span class="doc">Sidecar docs</span></a>.</p>
+</section>
+<section id="apps">
+<h2>Apps<a class="headerlink" href="#apps" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mat:autoapplication</span></code> documents an App Designer app, a <code class="docutils literal notranslate"><span class="pre">.mlapp</span></code> file.
+Its help text is what App Designer keeps in the app’s details: the summary,
+then the description, as two paragraphs. An app has no members, and no
+signature is read from it: its name is shown without <code class="docutils literal notranslate"><span class="pre">()</span></code>. A signature
+written after the name is shown as written, as for any object, such as the
+startup arguments of an app: <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">mat:autoapplication::</span> <span class="pre">Viewer(radius)</span></code>.</p>
+<p>An app defines a class, and is named as MATLAB names a class:</p>
+<ul class="simple">
+<li><p>in a plain folder or a namespace folder, by its file name:
+<code class="docutils literal notranslate"><span class="pre">/apps/Viewer.mlapp</span></code> is <code class="docutils literal notranslate"><span class="pre">Viewer</span></code>, <code class="docutils literal notranslate"><span class="pre">/+tools/Viewer.mlapp</span></code> is
+<code class="docutils literal notranslate"><span class="pre">tools.Viewer</span></code>;</p></li>
+<li><p>in a class folder, only when it has the folder’s name:
+<code class="docutils literal notranslate"><span class="pre">/&#64;Panel/Panel.mlapp</span></code> is <code class="docutils literal notranslate"><span class="pre">Panel</span></code>. Another app in a class folder, or in
+a subfolder of one, is no method of the class and has no MATLAB name;</p></li>
+<li><p>directly in a private folder, or in a <code class="docutils literal notranslate"><span class="pre">+</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> folder there, not at all:
+MATLAB allows no class in a private folder and finds no such folder in one.</p></li>
+</ul>
+<p>An app without a MATLAB name warns <code class="docutils literal notranslate"><span class="pre">mat.not_callable</span></code>, and a page documents
+it by its path reference, <code class="docutils literal notranslate"><span class="pre">/tools/private/Dialog.mlapp</span></code>
+(<a class="reference internal" href="../reference/warnings.html#files-matlab-cannot-call"><span class="std std-ref">Files MATLAB cannot call</span></a>).</p>
+<p>An app and a function file of the same name in one folder are both listed
+and both documented. MATLAB runs the app, so <code class="docutils literal notranslate"><span class="pre">thing</span></code> is the app for every role
+and directive, and <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">mat:autofunction::</span> <span class="pre">thing</span></code> warns that it is one. Write
+the function by its path: <code class="docutils literal notranslate"><span class="pre">/apps/thing.m</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">.mlapp</span></code> file that is no zip container is no app: it warns
+<code class="docutils literal notranslate"><span class="pre">mat.parse_error</span></code> in every build and is left out of listings. It has no
+MATLAB name, so a function file of the same name keeps its own, and a
+directive that names it by its path reference documents it without content.</p>
+<p>An app whose details cannot be read has no help text. It warns
+<code class="docutils literal notranslate"><span class="pre">mat.parse_error</span></code> in every build while a page documents it or lists its
+folder, and a listing shows it only with <code class="docutils literal notranslate"><span class="pre">:undoc-members:</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>src/apps/Old.mlapp:1: WARNING: [sphinxcontrib-matlabdomain] /apps/Old.mlapp has no part metadata/appMetadata.xml; it has no help text. [mat.parse_error]
+</pre></div>
+</div>
+</section>
+<section id="other-extensions">
+<h2>Other extensions<a class="headerlink" href="#other-extensions" title="Link to this heading">¶</a></h2>
+<p>An auto directive emits Sphinx autodoc’s events, so extensions that use them
+work on MATLAB help text: <code class="docutils literal notranslate"><span class="pre">sphinx.ext.napoleon</span></code> reads Google and NumPy
+style sections, and a warning in a section it rewrote names the line of its
+own entry in the file.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">autodoc-process-signature</span></code> gets the written type (<code class="docutils literal notranslate"><span class="pre">function</span></code>), the
+path reference, the parsed object, the options, the arguments as
+<code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b)</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code>, and the result or <code class="docutils literal notranslate"><span class="pre">None</span></code>. Returning a pair
+replaces both.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">autodoc-process-docstring</span></code> gets the same first four and the list of
+help lines, which a callback changes in place.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">autodoc-skip-member</span></code> gets the class’s written type (<code class="docutils literal notranslate"><span class="pre">class</span></code>), the
+member’s name, its parsed object, whether the rules above leave it out,
+and the class’s options. <code class="docutils literal notranslate"><span class="pre">True</span></code> leaves it out, <code class="docutils literal notranslate"><span class="pre">False</span></code> keeps it. For
+a file of a listing it gets <code class="docutils literal notranslate"><span class="pre">folder</span></code> or <code class="docutils literal notranslate"><span class="pre">namespace</span></code>, the file’s name
+without its extension, its parsed object, and the listing’s options.</p></li>
+</ul>
+<p>Where help text comes from, and where a problem in it is reported, is on
+<a class="reference internal" href="help-text.html"><span class="doc">Help text</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="help-text.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Help text</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="directives-and-roles.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Directives and roles</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; the sphinxcontrib-matlabdomain team (see AUTHORS)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Auto directives</a><ul>
+<li><a class="reference internal" href="#what-to-write">What to write</a></li>
+<li><a class="reference internal" href="#function-class-or-script">Function, class or script</a><ul>
+<li><a class="reference internal" href="#files-matlab-reads-by-name">Files MATLAB reads by name</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-signature">The signature</a></li>
+<li><a class="reference internal" href="#options">Options</a></li>
+<li><a class="reference internal" href="#classes">Classes</a><ul>
+<li><a class="reference internal" href="#the-members">The members</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#folders-and-namespaces">Folders and namespaces</a></li>
+<li><a class="reference internal" href="#apps">Apps</a></li>
+<li><a class="reference internal" href="#other-extensions">Other extensions</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/mat_urls.js?v=9ff80ab8"></script>
+    </body>
+</html>
