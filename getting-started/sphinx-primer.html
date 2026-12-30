@@ -1,0 +1,571 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Setting up documentation: scmd quickstart" href="../user-guide/quickstart.html"><link rel="prev" title="Installation" href="installation.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Sphinx primer for MATLAB users - sphinxcontrib-matlabdomain documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">sphinxcontrib-matlabdomain  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">sphinxcontrib-matlabdomain  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Sphinx primer for MATLAB users</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/quickstart.html">Setting up documentation: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">quickstart</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/building.html">Loading the extension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/search-path.html">The search path</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/unlisted-folders.html">Folders in no list: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">unlisted-folders</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/directives-and-roles.html">Directives and roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/auto-directives.html">Auto directives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/help-text.html">Help text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/sidecars.html">Sidecar docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/stable-addresses.html">Stable addresses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/apidoc.html">Writing the API pages: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">apidoc</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/api-check.html">Checking the help text: <code class="docutils literal notranslate"><span class="pre">matlab-api-check</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/large-projects.html">Large projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/projects-and-versions.html">Several projects and versions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/publishing.html">Publishing the site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/skills.html">Agent skills: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">skills</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/differences-from-matlab.html">Where matlabdomain differs from MATLAB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide/faq.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/configuration.html">Configuration values</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/warnings.html">Warnings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/known-issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developer-guide/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer-guide/roadmap.html">Roadmap</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Changes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGES.html">Release notes</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/getting-started/sphinx-primer.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="sphinx-primer-for-matlab-users">
+<h1>Sphinx primer for MATLAB users<a class="headerlink" href="#sphinx-primer-for-matlab-users" title="Link to this heading">¶</a></h1>
+<p><a class="reference internal" href="../reference/glossary.html#term-Sphinx"><span class="xref std std-term">Sphinx</span></a> builds a website from text files and code. This page takes a
+MATLAB user who has never used it from an empty terminal to a first site of
+their own project, in about fifteen minutes. MATLAB is not needed: the
+<a class="reference internal" href="../reference/glossary.html#term-extension"><span class="xref std std-term">extension</span></a> reads the MATLAB files itself.</p>
+<p>The words in links, such as <a class="reference internal" href="../reference/glossary.html#term-builder"><span class="xref std std-term">builder</span></a>, are explained in the
+<a class="reference internal" href="../reference/glossary.html"><span class="doc">glossary</span></a>.</p>
+<section id="the-tools-and-their-jobs">
+<h2>The tools and their jobs<a class="headerlink" href="#the-tools-and-their-jobs" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../reference/glossary.html#term-reStructuredText"><span class="xref std std-term">reStructuredText</span></a> is the plain-text format of the pages, read by
+<a class="reference internal" href="../reference/glossary.html#term-Docutils"><span class="xref std std-term">Docutils</span></a>. <a class="reference internal" href="../reference/glossary.html#term-MyST"><span class="xref std std-term">MyST</span></a> lets pages be written in Markdown instead.</p></li>
+<li><p><a class="reference internal" href="../reference/glossary.html#term-Sphinx"><span class="xref std std-term">Sphinx</span></a> reads the pages and uses a <a class="reference internal" href="../reference/glossary.html#term-builder"><span class="xref std std-term">builder</span></a> to write HTML or
+another output. A <a class="reference internal" href="../reference/glossary.html#term-toctree"><span class="xref std std-term">toctree</span></a> joins the pages into the navigation.</p></li>
+<li><p>An <a class="reference internal" href="../reference/glossary.html#term-extension"><span class="xref std std-term">extension</span></a> adds to what Sphinx can do. This one adds the MATLAB
+<a class="reference internal" href="../reference/glossary.html#term-domain"><span class="xref std std-term">domain</span></a>: <a class="reference internal" href="../reference/glossary.html#term-directive"><span class="xref std std-term">directives</span></a> that describe MATLAB
+<a class="reference internal" href="../reference/glossary.html#term-object"><span class="xref std std-term">objects</span></a>, many of them from their <a class="reference internal" href="../reference/glossary.html#term-help-text"><span class="xref std std-term">help text</span></a>, and
+<a class="reference internal" href="../reference/glossary.html#term-role"><span class="xref std std-term">roles</span></a> that link to them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conf.py</span></code>, a Python file, holds the settings of the site. It lies in the
+<a class="reference internal" href="../reference/glossary.html#term-Sphinx-source-folder"><span class="xref std std-term">Sphinx source folder</span></a>, usually <code class="docutils literal notranslate"><span class="pre">docs</span></code>, beside the pages.</p></li>
+<li><p><a class="reference external" href="https://docs.astral.sh/uv/">uv</a> installs Python and the packages that Sphinx needs, in a
+<a class="reference internal" href="../reference/glossary.html#term-virtual-environment"><span class="xref std std-term">virtual environment</span></a> of the project.</p></li>
+</ul>
+</section>
+<section id="open-a-terminal">
+<h2>Open a terminal<a class="headerlink" href="#open-a-terminal" title="Link to this heading">¶</a></h2>
+<p>A terminal runs commands in a <em>shell</em>. It is not MATLAB’s Command Window.
+Every command on this page goes into a terminal. A terminal has a current
+folder, and a command that names a file starts from there.</p>
+<ul class="simple">
+<li><p><strong>Windows:</strong> open Windows Terminal, and in it PowerShell or Command Prompt
+(<code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code>). Each command below works in both, unless it says otherwise.</p></li>
+<li><p><strong>macOS:</strong> open Terminal, in Applications &gt; Utilities.</p></li>
+<li><p><strong>Linux:</strong> open the Terminal application of your desktop.</p></li>
+</ul>
+<p>Copy only the command, not a prompt such as <code class="docutils literal notranslate"><span class="pre">$</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">PS</span> <span class="pre">C:\...&gt;</span></code>
+in front of it, which shows that the shell waits for a command. Paste with
+<code class="docutils literal notranslate"><span class="pre">Ctrl+V</span></code> in Windows Terminal, <code class="docutils literal notranslate"><span class="pre">Cmd+V</span></code> on macOS and, in most Linux
+terminals, <code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+V</span></code>. Then press Enter. Do not paste a command you do
+not understand.</p>
+</section>
+<section id="go-to-the-project-folder">
+<h2>Go to the project folder<a class="headerlink" href="#go-to-the-project-folder" title="Link to this heading">¶</a></h2>
+<p>Go to the folder of your MATLAB project, the one with its code, not a <code class="docutils literal notranslate"><span class="pre">docs</span></code>
+folder. Put your own path in place of the example, and keep the quotes: they
+hold a path with spaces together.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code>, where <code class="docutils literal notranslate"><span class="pre">/d</span></code> changes the drive too:</p>
+<div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> /d <span class="s2">"C:\Users\YourName\Documents\myproject"</span>
+</pre></div>
+</div>
+<p>In PowerShell:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd </span><span class="s2">"C:\Users\YourName\Documents\myproject"</span>
+</pre></div>
+</div>
+<p>On macOS and Linux:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Documents/myproject"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dir</span></code> on Windows, or <code class="docutils literal notranslate"><span class="pre">ls</span></code> on macOS and Linux, lists the folder, so you
+can check that it is the right one. A command that does not find a file may
+have run in another folder.</p>
+</section>
+<section id="install-uv">
+<h2>Install uv<a class="headerlink" href="#install-uv" title="Link to this heading">¶</a></h2>
+<p>Install uv as <a class="reference external" href="https://docs.astral.sh/uv/getting-started/installation/">its installation page</a> says. Open a new
+terminal afterwards, go to the project folder again, and check that this
+prints a version:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv --version</span>
+</pre></div>
+</div>
+<p>If the shell does not find <code class="docutils literal notranslate"><span class="pre">uv</span></code>, its folder is not on <a class="reference internal" href="../reference/glossary.html#term-PATH"><span class="xref std std-term">PATH</span></a> yet;
+the installation page says how to add it. uv installs a Python of its own
+when it needs one.</p>
+</section>
+<section id="add-the-extension">
+<h2>Add the extension<a class="headerlink" href="#add-the-extension" title="Link to this heading">¶</a></h2>
+<p>If the project folder has no <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> yet, make one. It lists the
+Python packages of the project, and makes no other file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv init --bare --vcs none</span>
+</pre></div>
+</div>
+<p>uv names the Python project after the folder. When it says that the folder
+<code class="docutils literal notranslate"><span class="pre">is</span> <span class="pre">not</span> <span class="pre">a</span> <span class="pre">valid</span> <span class="pre">package</span> <span class="pre">name</span></code>, as for a name with a letter such as <code class="docutils literal notranslate"><span class="pre">ü</span></code>,
+a parenthesis or an <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, give it a name of ASCII letters, digits and
+hyphens that starts with a letter:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv init --bare --vcs none --name myproject</span>
+</pre></div>
+</div>
+<p>Then add the extension to a group of the dependencies named <code class="docutils literal notranslate"><span class="pre">docs</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv add --group docs "sphinxcontrib-matlabdomain&gt;=1.0"</span>
+</pre></div>
+</div>
+<p>uv writes it into <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, installs it with Sphinx, and records
+the versions in <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>.</p>
+<section id="if-the-project-uses-git">
+<h3>If the project uses git<a class="headerlink" href="#if-the-project-uses-git" title="Link to this heading">¶</a></h3>
+<p>Git keeps the history of the project’s files. <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">quickstart</span></code>, the next
+step, adds the other docs dependencies to <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> by itself only
+when git has that file committed, so that <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> then shows exactly
+its own changes. See whether the project is a git repository:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git status --short</span>
+</pre></div>
+</div>
+<p>If the shell does not find <code class="docutils literal notranslate"><span class="pre">git</span></code>, or it says that this is not a git
+repository, skip to the next section: git is not needed to build the docs.
+Otherwise commit the two files. <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> picks the files for a commit, and
+takes no other file:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git add -- pyproject.toml uv.lock</span>
+<span class="go">git commit -m "Add the tools for the documentation"</span>
+</pre></div>
+</div>
+<p>When git asks who you are, tell it, with your own name and address, and
+commit again:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">git config user.name "Your Name"</span>
+<span class="go">git config user.email "you@example.org"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="set-up-the-docs">
+<h2>Set up the docs<a class="headerlink" href="#set-up-the-docs" title="Link to this heading">¶</a></h2>
+<p>In the project folder, run <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">quickstart</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv run --group docs scmd quickstart</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">--group</span> <span class="pre">docs</span></code> runs the command in the project’s <a class="reference internal" href="../reference/glossary.html#term-virtual-environment"><span class="xref std std-term">virtual
+environment</span></a>, where uv installed it. uv keeps <code class="docutils literal notranslate"><span class="pre">scmd</span></code> and <code class="docutils literal notranslate"><span class="pre">sphinx-build</span></code>
+there and not on <a class="reference internal" href="../reference/glossary.html#term-PATH"><span class="xref std std-term">PATH</span></a>, so the shell does not find them alone. Write
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">--group</span> <span class="pre">docs</span></code> in front of each <code class="docutils literal notranslate"><span class="pre">scmd</span></code> or <code class="docutils literal notranslate"><span class="pre">sphinx-build</span></code>
+command of these docs; the make files that quickstart writes do it for you.</p>
+<p>It asks a few questions, each with a default that it found in the project;
+press Enter to take one. When the project has a <code class="docutils literal notranslate"><span class="pre">docs</span></code> folder already,
+with other files in it, the question of the Sphinx source folder has no
+default: type another name, such as <code class="docutils literal notranslate"><span class="pre">sphinx-docs</span></code>, and write it in place
+of <code class="docutils literal notranslate"><span class="pre">docs</span></code> in the commands below. Then it writes the <code class="docutils literal notranslate"><span class="pre">docs</span></code> folder, with
+<code class="docutils literal notranslate"><span class="pre">conf.py</span></code>, <code class="docutils literal notranslate"><span class="pre">index.rst</span></code>, the make files and the first <a class="reference internal" href="../reference/glossary.html#term-API-page"><span class="xref std std-term">API pages</span></a>, and prints a report that ends with the next steps.
+<a class="reference internal" href="../user-guide/quickstart.html"><span class="doc">Setting up documentation: scmd quickstart</span></a> says what each question means and what
+each file holds.</p>
+<p>Do the first step of the report: it installs the docs dependencies. When
+quickstart did not add them itself, because git does not have
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> committed or the project has no git, the report starts
+with a <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span></code> line; run it first, as printed. Then:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">uv lock</span>
+<span class="go">uv sync --group docs</span>
+</pre></div>
+</div>
+</section>
+<section id="build-the-site">
+<h2>Build the site<a class="headerlink" href="#build-the-site" title="Link to this heading">¶</a></h2>
+<p>Go into the docs folder, and build the HTML pages:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd docs</span>
+<span class="go">make html</span>
+</pre></div>
+</div>
+<p>On Windows, in <code class="docutils literal notranslate"><span class="pre">cmd.exe</span></code> and in PowerShell, write <code class="docutils literal notranslate"><span class="pre">.\make.bat</span></code> in place
+of <code class="docutils literal notranslate"><span class="pre">make</span></code>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd docs</span>
+<span class="go">.\make.bat html</span>
+</pre></div>
+</div>
+<p>On macOS, the first <code class="docutils literal notranslate"><span class="pre">make</span></code> may ask to install the command line developer
+tools, which have <code class="docutils literal notranslate"><span class="pre">make</span></code>; let it, and run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code> again. On Linux,
+install <code class="docutils literal notranslate"><span class="pre">make</span></code> from your distribution’s packages if the shell does not
+find it.</p>
+<p>The build ends with <code class="docutils literal notranslate"><span class="pre">build</span> <span class="pre">succeeded</span></code> and writes the site into
+<code class="docutils literal notranslate"><span class="pre">_build/html</span></code>. Open its start page in your browser, with <code class="docutils literal notranslate"><span class="pre">start</span>
+<span class="pre">_build\html\index.html</span></code> on Windows, <code class="docutils literal notranslate"><span class="pre">open</span> <span class="pre">_build/html/index.html</span></code> on
+macOS or <code class="docutils literal notranslate"><span class="pre">xdg-open</span> <span class="pre">_build/html/index.html</span></code> on Linux.</p>
+<p>A first build may print many warnings, some of them marked <code class="docutils literal notranslate"><span class="pre">ERROR</span></code>. Such a
+line does not stop the build, and the site is written all the same. The end
+of the line says where it comes from:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[docutils]</span></code>: the extension reads help text as
+<a class="reference internal" href="../reference/glossary.html#term-reStructuredText"><span class="xref std std-term">reStructuredText</span></a>, and Docutils warns where a help text is not.
+Most often an indented block, such as a list of options, needs a blank
+comment line (<code class="docutils literal notranslate"><span class="pre">%</span></code>) before and after it. <a class="reference internal" href="../user-guide/help-text.html"><span class="doc">Help text</span></a>
+says how help text is read, and Sphinx’s <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html">reStructuredText primer</a>
+what the markup asks for.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[mat.…]</span></code>: a warning of the extension, which
+<a class="reference internal" href="../reference/warnings.html"><span class="doc">Warnings</span></a> explains, with what to change.</p></li>
+</ul>
+<p>Edit <code class="docutils literal notranslate"><span class="pre">index.rst</span></code> or the help text of a MATLAB file, then run the build
+again to see the change. The report’s next steps go on with the strict build
+for CI, which makes every warning an error; <a class="reference internal" href="../user-guide/quickstart.html"><span class="doc">Setting up documentation: scmd quickstart</span></a>
+explains them. <a class="reference internal" href="../user-guide/publishing.html"><span class="doc">Publishing the site</span></a> says how to put the site on
+the web.</p>
+</section>
+<section id="read-a-page-source">
+<h2>Read a page source<a class="headerlink" href="#read-a-page-source" title="Link to this heading">¶</a></h2>
+<p>An <code class="docutils literal notranslate"><span class="pre">.rst</span></code> page holds text and <a class="reference internal" href="../reference/glossary.html#term-markup"><span class="xref std std-term">markup</span></a>:</p>
+<div class="highlight-rst notranslate"><div class="highlight"><pre><span></span><span class="gh">My function</span>
+<span class="gh">===========</span>
+
+<span class="p">..</span> <span class="ow">mat:autofunction</span><span class="p">::</span> times_two
+
+See <span class="na">:mat:func:</span><span class="nv">`times_two`</span> for the function.
+</pre></div>
+</div>
+<p>The line under <code class="docutils literal notranslate"><span class="pre">My</span> <span class="pre">function</span></code> makes it a heading. The <a class="reference internal" href="../reference/glossary.html#term-directive"><span class="xref std std-term">directive</span></a>
+<code class="docutils literal notranslate"><span class="pre">mat:autofunction</span></code> reads the <a class="reference internal" href="../reference/glossary.html#term-help-text"><span class="xref std std-term">help text</span></a> of <code class="docutils literal notranslate"><span class="pre">times_two.m</span></code> and shows
+it with the function’s <a class="reference internal" href="../reference/glossary.html#term-signature"><span class="xref std std-term">signature</span></a>. The <a class="reference internal" href="../reference/glossary.html#term-role"><span class="xref std std-term">role</span></a> <code class="docutils literal notranslate"><span class="pre">:mat:func:</span></code>
+links to that description. Both belong to the <code class="docutils literal notranslate"><span class="pre">mat</span></code> <a class="reference internal" href="../reference/glossary.html#term-domain"><span class="xref std std-term">domain</span></a> of this
+extension. The file must lie in a folder that <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> lists, on the
+<a class="reference internal" href="../reference/glossary.html#term-search-path"><span class="xref std std-term">search path</span></a> in <a class="reference internal" href="../reference/configuration.html#confval-matlab_src_search_path"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_search_path</span></code></a> or off it in
+<a class="reference internal" href="../reference/configuration.html#confval-matlab_src_off_path_folders"><code class="xref std std-confval docutils literal notranslate"><span class="pre">matlab_src_off_path_folders</span></code></a> (<a class="reference internal" href="../user-guide/search-path.html"><span class="doc">The search path</span></a>).</p>
+<p>In the site that quickstart set up, the API pages describe <code class="docutils literal notranslate"><span class="pre">times_two</span></code>
+already, so these lines on another page warn <code class="docutils literal notranslate"><span class="pre">mat.duplicate</span></code>. There, the
+role alone links to the API page; or give the directive the option
+<code class="docutils literal notranslate"><span class="pre">:no-index:</span></code> in the line below it, and the role still links to the API page.</p>
+<p><a class="reference internal" href="../user-guide/auto-directives.html"><span class="doc">Auto directives</span></a> shows the auto directive of each object
+type, <a class="reference internal" href="../user-guide/directives-and-roles.html"><span class="doc">Directives and roles</span></a> the directives and roles
+written by hand, and <a class="reference internal" href="../user-guide/help-text.html"><span class="doc">Help text</span></a> how help text is read.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../user-guide/quickstart.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Setting up documentation: <code class="docutils literal notranslate"><span class="pre">scmd</span> <span class="pre">quickstart</span></code></div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="installation.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Installation</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; the sphinxcontrib-matlabdomain team (see AUTHORS)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Sphinx primer for MATLAB users</a><ul>
+<li><a class="reference internal" href="#the-tools-and-their-jobs">The tools and their jobs</a></li>
+<li><a class="reference internal" href="#open-a-terminal">Open a terminal</a></li>
+<li><a class="reference internal" href="#go-to-the-project-folder">Go to the project folder</a></li>
+<li><a class="reference internal" href="#install-uv">Install uv</a></li>
+<li><a class="reference internal" href="#add-the-extension">Add the extension</a><ul>
+<li><a class="reference internal" href="#if-the-project-uses-git">If the project uses git</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#set-up-the-docs">Set up the docs</a></li>
+<li><a class="reference internal" href="#build-the-site">Build the site</a></li>
+<li><a class="reference internal" href="#read-a-page-source">Read a page source</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/mat_urls.js?v=9ff80ab8"></script>
+    </body>
+</html>
