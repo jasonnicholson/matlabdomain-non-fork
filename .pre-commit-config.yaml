@@ -20,7 +20,7 @@ repos:
 
     # Format TOML files
 -   repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
-    rev: v2.16.0
+    rev: v2.17.0
     hooks:
     -   id: pretty-format-toml
         args: [--autofix, --indent, '4']
@@ -48,7 +48,7 @@ repos:
     # Markdown file. Code blocks stay as written: they are examples of exact
     # output.
 -   repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.2
+    rev: v3.10.3
     hooks:
     -   id: prettier
         types_or: [markdown]
@@ -75,10 +75,10 @@ repos:
         # The runtime dependencies at the versions pyproject.toml allows, so
         # pyright resolves the imports the way an installation does.
         additional_dependencies: &pyright-dependencies
-        -   Sphinx>=8.0
+        -   Sphinx>=9.2.0
         -   tree-sitter==0.27.0
         -   tree-sitter-matlab==1.3.6
-        -   myst-parser>=4,<6
+        -   myst-parser>=5.2.1,<6
         -   pytest
         -   import-linter==2.18
         # The same check as on Windows, whatever system it runs on: os and sys
@@ -92,7 +92,7 @@ repos:
         additional_dependencies: *pyright-dependencies
 
 -   repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7
+    rev: v0.17.8
     hooks:
     -   id: ruff-check
         args: [--fix, --show-fixes]
@@ -122,7 +122,7 @@ repos:
     # Keeps uv.lock in step with pyproject.toml: a change of the dependencies
     # without its lock fails here. The rev is the uv that writes the lock.
 -   repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.7
+    rev: 0.14.0
     hooks:
     -   id: uv-lock
 
